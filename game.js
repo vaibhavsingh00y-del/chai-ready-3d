@@ -5,56 +5,57 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 window.__GAME_BOOTED = true;
 const loadBarEl = document.getElementById('loadingBar');
 const loadTxtEl = document.getElementById('loadingText');
-if (loadBarEl) loadBarEl.style.width = '50%';
-if (loadTxtEl) loadTxtEl.textContent = 'Building 3D Tapri...';
+if (loadBarEl) loadBarEl.style.width = '55%';
+if (loadTxtEl) loadTxtEl.textContent = 'Setting up Banaras Tapri...';
 
 // =========================================================
-// 1. ALL 27 UPLOADED .GLB MODELS + EXACT TARGET HEIGHTS
+// 1. ALL 26+ .GLB MODELS WITH SMART FALLBACKS (ZERO BOXES)
 // =========================================================
 const MODEL_SPECS = {
-  prep_counter:      { file: 'prep_counter.glb',      h: 1.08, color: '#ea580c' },
-  chai_machine:      { file: 'chai_machine.glb',      h: 1.15, color: '#d97706' },
-  kulhad_chai:       { file: 'kulhad_chai.glb',       h: 0.42, color: '#b45309' },
-  serving_counter:   { file: 'serving_counter.glb',   h: 1.28, color: '#92400e' },
-  rupee_bundle:      { file: 'rupee_bundle.glb',      h: 0.24, color: '#15803d' },
-  trash_bin:         { file: 'trash_bin.glb',         h: 0.98, color: '#2563eb' },
-  cleaner_cart:      { file: 'cleaner_cart.glb',      h: 1.30, color: '#eab308' },
-  potted_plant:      { file: 'potted_plant.glb',      h: 1.45, color: '#16a34a' },
+  rupee_bundle:      { file: 'rupee_bundle.glb',      h: 0.24, color: '#22c55e' },
   entrance_arch:     { file: 'entrance_arch.glb',     h: 3.30, color: '#ea580c' },
-  table:             { file: 'table.glb',             h: 0.92, color: '#f8fafc' },
-  chair:             { file: 'chair.glb',             h: 0.96, color: '#2563eb' },
+  prep_counter:      { file: 'prep_counter.glb',      h: 1.08, color: '#ea580c' },
+  chai_machine:      { file: 'chai_machine.glb',      h: 1.12, color: '#d97706' },
+  kulhad_chai:       { file: 'kulhad_chai.glb',       h: 0.40, color: '#b45309' },
+  serving_counter:   { file: 'serving_counter.glb',   h: 1.24, color: '#92400e' },
+  table:             { file: 'table.glb',             h: 0.90, color: '#ef4444' },
+  chair:             { file: 'chair.glb',             h: 0.95, color: '#2563eb' },
+  trash_bin:         { file: 'trash_bin.glb',         h: 0.96, color: '#2563eb' },
+  cleaner_cart:      { file: 'cleaner_cart.glb',      h: 1.25, color: '#eab308' },
+  potted_plant:      { file: 'potted_plant.glb',      h: 1.40, color: '#16a34a' },
   kadhai_samosa:     { file: 'kadhai_samosa.glb',     h: 1.10, color: '#475569' },
   samosa_plate:      { file: 'samosa_plate.glb',      h: 0.34, color: '#1e3a8a' },
-  bistro_table:      { file: 'bistro_table.glb',      h: 0.96, color: '#0891b2' },
-  beverage_cooler:   { file: 'beverage_cooler.glb',   h: 2.25, color: '#0f172a' },
-  office_desk:       { file: 'office_desk.glb',       h: 1.25, color: '#78350f' },
-  office_bookshelf:  { file: 'office_bookshelf.glb',  h: 2.35, color: '#92400e' },
-  packaging_table:   { file: 'packaging_table.glb',   h: 1.12, color: '#dc2626' },
-  pickup_counter:    { file: 'pickup_counter.glb',    h: 2.35, color: '#1d4ed8' },
-  parcel_box:        { file: 'parcel_box.glb',        h: 0.44, color: '#b45309' },
-  drivethru_board:   { file: 'drivethru_board.glb',   h: 2.55, color: '#1e293b' },
-  drivethru_window:  { file: 'drivethru_window.glb',  h: 2.80, color: '#2563eb' },
-  auto_rickshaw:     { file: 'auto_rickshaw.glb',     h: 1.95, color: '#16a34a' },
-  indian_car:        { file: 'indian_car.glb',        h: 1.65, color: '#f8fafc' },
-  delivery_conveyor: { file: 'delivery_conveyor.glb', h: 1.55, color: '#2563eb' },
-  delivery_box:      { file: 'delivery_box.glb',      h: 0.46, color: '#dc2626' },
-  money_sack:        { file: 'money_sack.glb',        h: 0.85, color: '#166534' },
-  cash_safe:         { file: 'cash_safe.glb',         h: 0.88, color: '#475569' }
+  office_desk:       { file: 'office_desk.glb',       h: 1.22, color: '#78350f' },
+  office_bookshelf:  { file: 'office_bookshelf.glb',  h: 2.30, color: '#92400e' },
+  cash_safe:         { file: 'cash_safe.glb',         h: 0.92, color: '#475569' },
+  bistro_table:      { file: 'bistro_table.glb',      h: 0.95, color: '#0891b2' },
+  beverage_cooler:   { file: 'beverage_cooler.glb',   h: 2.20, color: '#0f172a' },
+  packaging_table:   { file: 'packaging_table.glb',   h: 1.10, color: '#dc2626' },
+  parcel_box:        { file: 'parcel_box.glb',        h: 0.42, color: '#b45309' },
+  drivethru_board:   { file: 'drivethru_board.glb',   h: 2.50, color: '#1e293b' },
+  drivethru_window:  { file: 'drivethru_window.glb',  h: 2.75, color: '#2563eb' },
+  auto_rickshaw:     { file: 'auto_rickshaw.glb',     h: 1.90, color: '#16a34a' },
+  indian_car:        { file: 'indian_car.glb',        h: 1.62, color: '#f8fafc' },
+  delivery_conveyor: { file: 'delivery_conveyor.glb', h: 1.50, color: '#2563eb' },
+  delivery_box:      { file: 'delivery_box.glb',      h: 0.44, color: '#dc2626' },
+  pickup_counter:    { file: 'pickup_counter.glb',    h: 1.35, color: '#1d4ed8', fallbackKey: 'serving_counter' },
+  money_sack:        { file: 'money_sack.glb',        h: 0.85, color: '#166534', fallbackKey: 'cash_safe' }
 };
 
 const CITIES = [
-  { id: 'banaras', en: 'Banaras Gali Tapri', hi: 'बनारस गली टपरी', item: 'Kulhad Chai & Samosa', reqLv: 1, floor: '#dfd3c1', bg: '#1e2736', accent: '#d97706' },
-  { id: 'delhi',   en: 'Delhi Chandni Chowk', hi: 'दिल्ली चांदनी चौक', item: 'Chole Bhature & Lassi', reqLv: 20, floor: '#e4d5c7', bg: '#2b1d24', accent: '#dc2626' },
-  { id: 'mumbai',  en: 'Mumbai Marine Drive', hi: 'मुंबई मरीन ड्राइव', item: 'Cutting Chai & Vada Pav', reqLv: 20, floor: '#d3dfe6', bg: '#152738', accent: '#0284c7' },
-  { id: 'jaipur',  en: 'Jaipur Royal Haveli', hi: 'जयपुर रॉयल हवेली', item: 'Kesar Chai & Kachori', reqLv: 20, floor: '#ecd7d9', bg: '#2f1c2b', accent: '#db2777' }
+  { id: 'banaras', en: 'Banaras Gali Tapri', hi: 'बनारस गली टपरी', item: 'Kulhad Chai & Samosa', reqLv: 1,  floor: '#f3e5d0', lawn: '#89c779', accent: '#f59e0b' },
+  { id: 'delhi',   en: 'Delhi Chandni Chowk', hi: 'दिल्ली चांदनी चौक', item: 'Chole Bhature & Lassi', reqLv: 20, floor: '#f5dfd5', lawn: '#7ec47a', accent: '#ef4444' },
+  { id: 'mumbai',  en: 'Mumbai Marine Drive', hi: 'मुंबई मरीन ड्राइव', item: 'Cutting Chai & Vada Pav', reqLv: 20, floor: '#dcecf5', lawn: '#73c2a6', accent: '#0284c7' },
+  { id: 'jaipur',  en: 'Jaipur Royal Haveli', hi: 'जयपुर रॉयल हवेली', item: 'Kesar Chai & Kachori', reqLv: 20, floor: '#f7dde5', lawn: '#95c779', accent: '#db2777' }
 ];
 
+// Staff roster (Priya replaced with Mohan!)
 const STAFF_ROSTER = [
-  { id: 'raju',     name: 'Raju (Waiter)',   role: 'waiter',  cost: 180, color: '#38bdf8' },
-  { id: 'chotu',    name: 'Chotu (Runner)',  role: 'waiter',  cost: 320, color: '#4ade80' },
-  { id: 'priya',    name: 'Priya (Cashier)', role: 'cashier', cost: 480, color: '#f472b6' },
-  { id: 'vikram',   name: 'Vikram (Cleaner)',role: 'cleaner', cost: 650, color: '#facc15' },
-  { id: 'masterji', name: 'Masterji (Pro)',  role: 'waiter',  cost: 950, color: '#a78bfa' }
+  { id: 'raju',     name: 'Raju (Waiter)',    role: 'waiter',  cost: 180, color: '#38bdf8' },
+  { id: 'chotu',    name: 'Chotu (Runner)',   role: 'waiter',  cost: 320, color: '#4ade80' },
+  { id: 'mohan',    name: 'Mohan (Cashier)',  role: 'cashier', cost: 480, color: '#fb923c' },
+  { id: 'vikram',   name: 'Vikram (Cleaner)', role: 'cleaner', cost: 650, color: '#facc15' },
+  { id: 'masterji', name: 'Masterji (Chef)',  role: 'waiter',  cost: 950, color: '#a78bfa' }
 ];
 
 const COUNTER_SKINS = [
@@ -63,9 +64,39 @@ const COUNTER_SKINS = [
   { id: 'royal', name: 'Royal Gold',  tint: '#fde047', speedBonus: 0.50, costGems: 30, hot: true,  swatch: '#eab308' }
 ];
 
+const DAILY_REWARDS = [
+  { day: 1, cash: 150, gems: 5  },
+  { day: 2, cash: 220, gems: 8  },
+  { day: 3, cash: 300, gems: 10 },
+  { day: 4, cash: 400, gems: 12 },
+  { day: 5, cash: 550, gems: 15 },
+  { day: 6, cash: 700, gems: 20 },
+  { day: 7, cash: 1200, gems: 40 }
+];
+
 // =========================================================
-// 2. PERSISTENT GAME STATE (LEVEL 1 TO 20)
+// 2. STRICT SYSTEMATIC UNLOCK SEQUENCE (ONE BY ONE!)
 // =========================================================
+const UNLOCK_CHAIN = [
+  { id: 'gate',         en: 'OPEN GATE',    hi: 'गेट खोलें',       cost: 100,  pos: [0, 0, 6.8],     color: '#22c55e', reqServed: 0 },
+  { id: 'chaiStation',  en: 'CHAI BHATTI',  hi: 'चाय भट्टी',      cost: 120,  pos: [-5.8, 0, -5.8], color: '#f97316', reqServed: 0 },
+  { id: 'billingDesk',  en: 'BILLING DESK', hi: 'बिलिंग काउंटर',  cost: 120,  pos: [-0.6, 0, -5.8], color: '#3b82f6', reqServed: 0 },
+  { id: 'table1',       en: 'TABLE 1',      hi: 'टेबल 1',         cost: 150,  pos: [-3.8, 0, 0.8],  color: '#06b6d4', reqServed: 0 },
+  { id: 'trashBin',     en: 'DUSTBIN',      hi: 'कूड़ेदान',        cost: 100,  pos: [-8.2, 0, -2.0], color: '#22c55e', reqServed: 2 },
+  { id: 'samosa',       en: 'SAMOSA',       hi: 'समोसा कड़ाही',    cost: 240,  pos: [-5.8, 0, -2.4], color: '#f97316', reqServed: 3 },
+  { id: 'table2',       en: 'TABLE 2',      hi: 'टेबल 2 (4-Seat)', cost: 320,  pos: [0.6, 0, 0.8],   color: '#06b6d4', reqServed: 5 },
+  { id: 'hrOffice',     en: 'HR OFFICE',    hi: 'HR ऑफिस',        cost: 450,  pos: [7.4, 0, -5.5],  color: '#8b5cf6', reqServed: 6 },
+  { id: 'upgradeDesk',  en: 'UPGRADES',     hi: 'अपग्रेड डेस्क',   cost: 500,  pos: [7.4, 0, -2.0],  color: '#eab308', reqServed: 7 },
+  { id: 'bistro',       en: 'BISTRO',       hi: 'बिस्ट्रो + फ्रिज', cost: 620,  pos: [-3.8, 0, 3.8],  color: '#06b6d4', reqServed: 9 },
+  { id: 'packaging',    en: 'PARCEL',       hi: 'पार्सल काउंटर',   cost: 780,  pos: [4.2, 0, -1.2],  color: '#ef4444', reqServed: 11 },
+  { id: 'driveThru',    en: 'DRIVE THRU',   hi: 'ड्राइव थ्रू',     cost: 1050, pos: [5.6, 0, 7.6],   color: '#0284c7', reqServed: 13 },
+  { id: 'deliveryZone', en: 'DELIVERY',     hi: 'डिलीवरी ज़ोन',    cost: 1400, pos: [7.5, 0, 2.2],   color: '#ea580c', reqServed: 15 }
+];
+
+// =========================================================
+// 3. CLEAN PERSISTENT STATE (v3 — FRESH START, NO EXPLOITS)
+// =========================================================
+const SAVE_KEY = 'chai_ready_3d_v3';
 const DEFAULT_STATE = {
   lang: 'en',
   sfx: true,
@@ -73,10 +104,10 @@ const DEFAULT_STATE = {
   level: 1,
   maxLevel: 20,
   xp: 0,
-  cash: 350,
-  gems: 40,
-  tokens: 12,
-  chips: 4,
+  cash: 140,
+  gems: 50,
+  tokens: 10,
+  chips: 5,
   cityIndex: 0,
   playerSpeedLv: 1,
   playerCapLv: 1,
@@ -85,43 +116,36 @@ const DEFAULT_STATE = {
   counterSkin: 'wood',
   unlockedSkins: ['wood', 'cyan'],
   dailyDay: 1,
+  lastDailyClaim: 0,      // Real 24h cooldown!
+  lastFreeShopClaim: 0,   // Real 3m cooldown!
   totalServed: 0,
   totalCleaned: 0,
   totalParcels: 0,
   boostUntil: 0,
   staff: [],
-  unlockedPads: {
-    entrance: false,
-    table1: false,
-    samosa: false,
-    table2: false,
-    bistro: false,
-    hrOffice: false,
-    packaging: false,
-    driveThru: false,
-    deliveryZone: false
-  },
-  padPaid: {},
+  stepIndex: 0,           // Strict 1-by-1 progression pointer!
+  stepPaid: 0,
   lastSave: Date.now()
 };
 
 const state = JSON.parse(JSON.stringify(DEFAULT_STATE));
 try {
-  const saved = JSON.parse(localStorage.getItem('chai_ready_3d_v2') || 'null');
-  if (saved) {
-    Object.assign(state, saved);
-    state.unlockedPads = Object.assign({}, DEFAULT_STATE.unlockedPads, saved.unlockedPads || {});
-    state.padPaid = Object.assign({}, saved.padPaid || {});
-  }
+  const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+  if (saved) Object.assign(state, saved);
 } catch (_) {}
+
+function isUnlocked(id) {
+  const idx = UNLOCK_CHAIN.findIndex((s) => s.id === id);
+  return idx !== -1 && state.stepIndex > idx;
+}
 
 function saveState() {
   state.lastSave = Date.now();
-  try { localStorage.setItem('chai_ready_3d_v2', JSON.stringify(state)); } catch (_) {}
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (_) {}
 }
 
 // =========================================================
-// 3. PROCEDURAL WEB AUDIO SFX ENGINE
+// 4. WEB AUDIO SFX
 // =========================================================
 let audioCtx = null;
 function initAudio() {
@@ -132,41 +156,37 @@ function initAudio() {
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
 }
 
-function playTone(freq, dur = 0.08, type = 'sine', vol = 0.09, slideTo = null) {
+function tone(freq, dur = 0.08, type = 'sine', vol = 0.09, slideTo = null) {
   if (!state.sfx || !audioCtx) return;
   try {
     const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+    const g = audioCtx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
     if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + dur);
-    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + dur);
+    g.gain.setValueAtTime(vol, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
   } catch (_) {}
 }
 
 const SFX = {
-  cash:   () => { playTone(880, 0.07, 'triangle', 0.09, 1320); setTimeout(() => playTone(1320, 0.09, 'sine', 0.07), 55); },
-  pick:   () => playTone(520, 0.06, 'sine', 0.07, 740),
-  serve:  () => playTone(660, 0.09, 'triangle', 0.09, 990),
-  trash:  () => playTone(260, 0.10, 'sawtooth', 0.06, 130),
-  unlock: () => { playTone(523, 0.1, 'triangle', 0.1); setTimeout(() => playTone(659, 0.1, 'triangle', 0.1), 90); setTimeout(() => playTone(784, 0.18, 'triangle', 0.12), 180); },
-  level:  () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.14, 'triangle', 0.11), i * 85)); },
-  pay:    () => playTone(420, 0.04, 'sine', 0.05, 520)
+  cash:   () => { tone(880, 0.06, 'triangle', 0.09, 1320); setTimeout(() => tone(1320, 0.08, 'sine', 0.07), 50); },
+  pick:   () => tone(540, 0.05, 'sine', 0.07, 760),
+  serve:  () => tone(680, 0.08, 'triangle', 0.09, 1020),
+  trash:  () => tone(240, 0.09, 'sawtooth', 0.05, 120),
+  pay:    () => tone(460, 0.035, 'sine', 0.045, 560),
+  unlock: () => { tone(523, 0.09, 'triangle', 0.1); setTimeout(() => tone(659, 0.09, 'triangle', 0.1), 80); setTimeout(() => tone(880, 0.16, 'triangle', 0.12), 160); },
+  level:  () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.13, 'triangle', 0.11), i * 80)); }
 };
 
-function buzz(ms = 18) {
-  if (state.haptic && navigator.vibrate) {
-    try { navigator.vibrate(ms); } catch (_) {}
-  }
+function buzz(ms = 16) {
+  if (state.haptic && navigator.vibrate) { try { navigator.vibrate(ms); } catch (_) {} }
 }
 
 // =========================================================
-// 4. THREE.JS SCENE, LIGHTING & PBR ENVIRONMENT
+// 5. THREE.JS BRIGHT DAYLIGHT SCENE & CAMERA
 // =========================================================
 const canvas = document.getElementById('gameCanvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -174,12 +194,12 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.08;
+renderer.toneMappingExposure = 1.1;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(CITIES[state.cityIndex].bg);
+scene.background = new THREE.Color(CITIES[state.cityIndex].lawn);
 
 try {
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -188,9 +208,9 @@ try {
 
 let frustumSize = 15.5;
 const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 140);
-function updateCameraProjection() {
+function onResize() {
   const asp = window.innerWidth / window.innerHeight;
-  frustumSize = asp < 0.7 ? 18.5 : 14.5;
+  frustumSize = asp < 0.7 ? 17.5 : 14.0;
   camera.left = (-frustumSize * asp) / 2;
   camera.right = (frustumSize * asp) / 2;
   camera.top = frustumSize / 2;
@@ -198,13 +218,12 @@ function updateCameraProjection() {
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 }
-updateCameraProjection();
-window.addEventListener('resize', updateCameraProjection);
+onResize();
+window.addEventListener('resize', onResize);
 
-scene.add(new THREE.HemisphereLight('#fff8eb', '#3b332c', 0.95));
-
-const sunLight = new THREE.DirectionalLight('#fff2dc', 1.65);
-sunLight.position.set(14, 24, 12);
+scene.add(new THREE.HemisphereLight('#fffaf0', '#6b5b4b', 1.05));
+const sunLight = new THREE.DirectionalLight('#fff6e5', 1.55);
+sunLight.position.set(14, 24, 14);
 sunLight.castShadow = true;
 sunLight.shadow.mapSize.set(1024, 1024);
 sunLight.shadow.camera.left = -22;
@@ -215,129 +234,100 @@ sunLight.shadow.bias = -0.0005;
 scene.add(sunLight);
 
 // =========================================================
-// 5. WORLD ARCHITECTURE
+// 6. WORLD SHELL (BRIGHT CLEAN CAFE FLOOR, SIDEWALK, ROAD)
 // =========================================================
-function makeTiledFloorTex(baseHex, lineHex) {
+function makeCheckeredTileTex(c1, c2) {
   const c = document.createElement('canvas');
   c.width = 256; c.height = 256;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = baseHex;
-  ctx.fillRect(0, 0, 256, 256);
-  ctx.strokeStyle = lineHex;
-  ctx.lineWidth = 4;
-  ctx.strokeRect(2, 2, 124, 124);
-  ctx.strokeRect(130, 2, 124, 124);
-  ctx.strokeRect(2, 130, 124, 124);
-  ctx.strokeRect(130, 130, 124, 124);
+  ctx.fillStyle = c1; ctx.fillRect(0, 0, 256, 256);
+  ctx.fillStyle = c2;
+  ctx.fillRect(0, 0, 128, 128);
+  ctx.fillRect(128, 128, 128, 128);
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(12, 10);
+  tex.repeat.set(9, 7);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
 
 const shopFloorMat = new THREE.MeshStandardMaterial({
-  map: makeTiledFloorTex(CITIES[state.cityIndex].floor, 'rgba(0,0,0,0.08)'),
-  roughness: 0.72,
-  metalness: 0.05
+  map: makeCheckeredTileTex(CITIES[state.cityIndex].floor, '#e9d7be'),
+  roughness: 0.78,
+  metalness: 0.03
 });
-
 const shopFloor = new THREE.Mesh(new THREE.BoxGeometry(20, 0.5, 16), shopFloorMat);
 shopFloor.position.set(0, -0.25, -1);
 shopFloor.receiveShadow = true;
 scene.add(shopFloor);
 
-const lawn = new THREE.Mesh(
-  new THREE.BoxGeometry(44, 0.4, 38),
-  new THREE.MeshStandardMaterial({ color: '#4d7c4f', roughness: 0.92 })
-);
+const lawnMat = new THREE.MeshStandardMaterial({ color: CITIES[state.cityIndex].lawn, roughness: 0.92 });
+const lawn = new THREE.Mesh(new THREE.BoxGeometry(48, 0.4, 42), lawnMat);
 lawn.position.set(0, -0.34, 2);
 lawn.receiveShadow = true;
 scene.add(lawn);
 
 const sidewalk = new THREE.Mesh(
   new THREE.BoxGeometry(24, 0.46, 3.2),
-  new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.85 })
+  new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.85 })
 );
 sidewalk.position.set(0, -0.28, 8.4);
 sidewalk.receiveShadow = true;
 scene.add(sidewalk);
 
 const road = new THREE.Mesh(
-  new THREE.BoxGeometry(36, 0.44, 4.4),
-  new THREE.MeshStandardMaterial({ color: '#2b3445', roughness: 0.88 })
+  new THREE.BoxGeometry(38, 0.44, 4.4),
+  new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.88 })
 );
 road.position.set(0, -0.30, 12.0);
 road.receiveShadow = true;
 scene.add(road);
 
 for (let i = -2; i <= 2; i++) {
-  const stripe = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.45, 2.8),
-    new THREE.MeshBasicMaterial({ color: '#f8fafc' })
-  );
-  stripe.rotation.x = -Math.PI / 2;
-  stripe.position.set(i * 0.85, -0.07, 12.0);
-  scene.add(stripe);
+  const s = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 2.8), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
+  s.rotation.x = -Math.PI / 2;
+  s.position.set(i * 0.85, -0.07, 12.0);
+  scene.add(s);
 }
 
-for (let x = -9; x <= 9; x += 3) {
-  if (Math.abs(x) < 2.5) continue;
-  const bollard = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.11, 0.12, 0.75, 10),
-    new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.4 })
-  );
-  bollard.position.set(x, 0.35, 9.6);
-  bollard.castShadow = true;
-  scene.add(bollard);
-}
-
-const wallMat = new THREE.MeshStandardMaterial({ color: '#f5efe6', roughness: 0.78 });
-const backWall = new THREE.Mesh(new THREE.BoxGeometry(20.4, 2.8, 0.35), wallMat);
-backWall.position.set(0, 1.4, -9.0);
+// Clean Shop Walls
+const wallMat = new THREE.MeshStandardMaterial({ color: '#fff7ed', roughness: 0.78 });
+const backWall = new THREE.Mesh(new THREE.BoxGeometry(20.4, 2.6, 0.35), wallMat);
+backWall.position.set(0, 1.3, -9.0);
 backWall.receiveShadow = true;
 scene.add(backWall);
 
-const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.35, 2.8, 16.0), wallMat);
-leftWall.position.set(-10.0, 1.4, -1.0);
+const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.35, 2.6, 16.0), wallMat);
+leftWall.position.set(-10.0, 1.3, -1.0);
 leftWall.receiveShadow = true;
 scene.add(leftWall);
 
-const hrWall = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.4, 6.2), new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.7 }));
-hrWall.position.set(5.2, 1.2, -5.8);
-hrWall.receiveShadow = true;
-scene.add(hrWall);
+const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.35, 2.6, 16.0), wallMat);
+rightWall.position.set(10.0, 1.3, -1.0);
+rightWall.receiveShadow = true;
+scene.add(rightWall);
 
 // =========================================================
-// 6. HD CANVAS STICKER & FLOATING LABEL ENGINE
+// 7. HD STICKERS, FLAT FLOOR PAD DECALS & FLOATING EMOTES
 // =========================================================
 const dynamicStickers = [];
-
 function createHDSticker(enText, hiText, bg, fg, w, h, pos, rotY = 0) {
   const c = document.createElement('canvas');
   c.width = 512; c.height = 160;
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const mesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(w, h),
-    new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })
-  );
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }));
   mesh.position.copy(pos);
   mesh.rotation.y = rotY;
   scene.add(mesh);
 
-  const entry = { c, tex, enText, hiText, bg, fg, mesh };
+  const entry = { c, tex, enText, hiText, bg, fg };
   entry.redraw = () => {
     const ctx = c.getContext('2d');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, c.width, c.height);
-    ctx.strokeStyle = fg;
-    ctx.lineWidth = 10;
-    ctx.strokeRect(8, 8, c.width - 16, c.height - 16);
-    ctx.fillStyle = fg;
-    ctx.font = '900 54px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.strokeStyle = fg; ctx.lineWidth = 10; ctx.strokeRect(8, 8, c.width - 16, c.height - 16);
+    ctx.fillStyle = fg; ctx.font = '900 54px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(state.lang === 'hi' ? hiText : enText, c.width / 2, c.height / 2 + 2);
     tex.needsUpdate = true;
   };
@@ -346,7 +336,7 @@ function createHDSticker(enText, hiText, bg, fg, w, h, pos, rotY = 0) {
   return entry;
 }
 
-function drawRoundedRect(ctx, x, y, w, h, r) {
+function drawRRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
   ctx.lineTo(x + w - r, y);
@@ -360,81 +350,115 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-function createFloatingBadge(text, bg = '#0f172a', fg = '#ffffff', scale = 1.25) {
+function createEmoteSprite(text, bg = '#ffffff', fg = '#1e293b', scale = 1.05) {
   const c = document.createElement('canvas');
   c.width = 256; c.height = 96;
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
-  sprite.scale.set(scale, scale * 0.38, 1);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+  sp.scale.set(scale, scale * 0.38, 1);
 
-  sprite.userData.setText = (newText, newBg = bg, newFg = fg) => {
+  sp.userData.setText = (t, b = bg, f = fg) => {
     const ctx = c.getContext('2d');
     ctx.clearRect(0, 0, c.width, c.height);
-    ctx.fillStyle = newBg;
-    drawRoundedRect(ctx, 12, 12, c.width - 24, c.height - 24, 28);
+    ctx.fillStyle = b;
+    drawRRect(ctx, 14, 14, c.width - 28, c.height - 28, 30);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 6;
     ctx.stroke();
-    ctx.fillStyle = newFg;
-    ctx.font = '900 38px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(newText, c.width / 2, c.height / 2 + 2);
+    ctx.fillStyle = f;
+    ctx.font = '900 40px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(t, c.width / 2, c.height / 2 + 2);
     tex.needsUpdate = true;
   };
-  sprite.userData.setText(text, bg, fg);
-  return sprite;
+  sp.userData.setText(text, bg, fg);
+  return sp;
+}
+
+// Flat Glowing Floor Pad (Never overlaps HUD buttons!)
+function createFlatPadMesh(label, remCost, fillHex) {
+  const c = document.createElement('canvas');
+  c.width = 320; c.height = 320;
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.3, 2.3),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true })
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = 0.04;
+
+  mesh.userData.redraw = (lbl, rem) => {
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, 320, 320);
+    ctx.fillStyle = fillHex;
+    ctx.globalAlpha = 0.28;
+    drawRRect(ctx, 16, 16, 288, 288, 36);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 14;
+    drawRRect(ctx, 16, 16, 288, 288, 36);
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 34px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(lbl, 160, 128);
+
+    ctx.fillStyle = '#15803d';
+    drawRRect(ctx, 56, 162, 208, 72, 24);
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 6;
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 40px sans-serif';
+    ctx.fillText(`₹ ${rem}`, 160, 212);
+    tex.needsUpdate = true;
+  };
+  mesh.userData.redraw(label, remCost);
+  return mesh;
 }
 
 // =========================================================
-// 7. NON-BLOCKING SEQUENTIAL .GLB STREAMER + HOT SWAP
+// 8. SAFE SEQUENTIAL .GLB LOADER WITH FALLBACK KEY SUPPORT
 // =========================================================
 const loader = new GLTFLoader();
 const modelTemplates = {};
 const pendingSwaps = {};
-const failedFiles = [];
 let loadedCount = 0;
 const totalModels = Object.keys(MODEL_SPECS).length;
 
-function normalizeModel(root, targetHeight) {
+function normalizeModel(root, targetH) {
   const box = new THREE.Box3().setFromObject(root);
   const size = new THREE.Vector3();
   const center = new THREE.Vector3();
-  box.getSize(size);
-  box.getCenter(center);
-  const height = Math.max(size.y, 0.001);
-  const scale = targetHeight / height;
-
+  box.getSize(size); box.getCenter(center);
+  const s = targetH / Math.max(size.y, 0.001);
   const holder = new THREE.Group();
   const inner = root.clone(true);
-  inner.scale.setScalar(scale);
-  inner.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
-  inner.traverse((c) => {
-    if (c.isMesh) {
-      c.castShadow = true;
-      c.receiveShadow = true;
-    }
-  });
+  inner.scale.setScalar(s);
+  inner.position.set(-center.x * s, -box.min.y * s, -center.z * s);
+  inner.traverse((c) => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
   holder.add(inner);
   return holder;
 }
 
-function makeFallbackMesh(spec) {
+function makeTempMesh(spec) {
   const m = new THREE.Mesh(
-    new THREE.BoxGeometry(spec.h * 0.72, spec.h, spec.h * 0.72),
+    new THREE.BoxGeometry(spec.h * 0.65, spec.h, spec.h * 0.65),
     new THREE.MeshStandardMaterial({ color: spec.color, roughness: 0.55 })
   );
   m.position.y = spec.h / 2;
-  m.castShadow = true;
-  m.receiveShadow = true;
   const g = new THREE.Group();
   g.add(m);
   return g;
 }
 
-function tintModel(obj, hex) {
+function tintObj(obj, hex) {
   obj.userData.tintHex = hex;
   const col = new THREE.Color(hex);
   obj.traverse((c) => {
@@ -447,436 +471,408 @@ function tintModel(obj, hex) {
 
 function spawnModel(key, pos = new THREE.Vector3(), rotY = 0, scaleMul = 1) {
   const spec = MODEL_SPECS[key];
-  const wrapper = new THREE.Group();
-  wrapper.position.copy(pos);
-  wrapper.rotation.y = rotY;
-  wrapper.scale.setScalar(scaleMul);
+  const wrap = new THREE.Group();
+  wrap.position.copy(pos);
+  wrap.rotation.y = rotY;
+  wrap.scale.setScalar(scaleMul);
 
-  if (modelTemplates[key]) {
-    wrapper.add(modelTemplates[key].clone(true));
+  const tpl = modelTemplates[key] || (spec.fallbackKey && modelTemplates[spec.fallbackKey]);
+  if (tpl) {
+    wrap.add(tpl.clone(true));
   } else {
-    const fb = makeFallbackMesh(spec);
-    wrapper.add(fb);
+    const fb = makeTempMesh(spec);
+    wrap.add(fb);
     if (!pendingSwaps[key]) pendingSwaps[key] = [];
-    pendingSwaps[key].push({ wrapper, fb });
+    pendingSwaps[key].push({ wrap, fb });
   }
-  return wrapper;
+  return wrap;
 }
 
-function swapPendingForKey(key) {
+function swapPending(key, template) {
   const list = pendingSwaps[key];
-  if (!list || !modelTemplates[key]) return;
-  list.forEach(({ wrapper, fb }) => {
-    wrapper.remove(fb);
-    const clone = modelTemplates[key].clone(true);
-    wrapper.add(clone);
-    if (wrapper.userData.tintHex) tintModel(clone, wrapper.userData.tintHex);
+  if (!list || !template) return;
+  list.forEach(({ wrap, fb }) => {
+    wrap.remove(fb);
+    const clone = template.clone(true);
+    wrap.add(clone);
+    if (wrap.userData.tintHex) tintObj(clone, wrap.userData.tintHex);
   });
   delete pendingSwaps[key];
 }
 
-// Loads 1 GLB at a time in background so phone RAM never chokes!
-async function streamModelsSequentially() {
-  const keys = Object.keys(MODEL_SPECS);
-  for (const key of keys) {
+async function streamModels() {
+  for (const key of Object.keys(MODEL_SPECS)) {
     const spec = MODEL_SPECS[key];
     await new Promise((resolve) => {
-      let settled = false;
-      const done = () => { if (!settled) { settled = true; resolve(); } };
-      const timer = setTimeout(() => {
-        if (!settled) { failedFiles.push(spec.file + ' (timeout)'); done(); }
-      }, 15000);
+      let doneFlag = false;
+      const fin = () => { if (!doneFlag) { doneFlag = true; resolve(); } };
+      const t = setTimeout(fin, 12000);
 
       loader.load(
         `./models/${spec.file}`,
         (gltf) => {
-          clearTimeout(timer);
+          clearTimeout(t);
           modelTemplates[key] = normalizeModel(gltf.scene, spec.h);
           loadedCount++;
-          swapPendingForKey(key);
-          done();
+          swapPending(key, modelTemplates[key]);
+          // Also satisfy any fallback dependents
+          Object.keys(MODEL_SPECS).forEach((k2) => {
+            if (MODEL_SPECS[k2].fallbackKey === key && !modelTemplates[k2]) {
+              swapPending(k2, modelTemplates[key]);
+            }
+          });
+          fin();
         },
         undefined,
         () => {
-          clearTimeout(timer);
-          failedFiles.push(spec.file);
-          done();
+          clearTimeout(t);
+          if (spec.fallbackKey && modelTemplates[spec.fallbackKey]) {
+            modelTemplates[key] = modelTemplates[spec.fallbackKey];
+            swapPending(key, modelTemplates[key]);
+          }
+          fin();
         }
       );
     });
   }
-  showToast(`✅ 3D Models Ready (${loadedCount}/${totalModels})`);
 }
 
 // =========================================================
-// 8. VFX PARTICLES & POP-IN BOUNCE
+// 9. ARTICULATED CASUAL CHARACTERS + 3D GUIDING ARROW
 // =========================================================
-const vfxList = [];
-const popAnims = [];
-
-function spawnBurst(pos, colorHex = '#fbbf24', count = 14) {
-  const geo = new THREE.BoxGeometry(0.16, 0.16, 0.16);
-  const mat = new THREE.MeshBasicMaterial({ color: colorHex });
-  for (let i = 0; i < count; i++) {
-    const p = new THREE.Mesh(geo, mat);
-    p.position.copy(pos).add(new THREE.Vector3(0, 0.8, 0));
-    scene.add(p);
-    vfxList.push({
-      mesh: p,
-      vel: new THREE.Vector3((Math.random() - 0.5) * 5, 3 + Math.random() * 4, (Math.random() - 0.5) * 5),
-      life: 0.75 + Math.random() * 0.35
-    });
-  }
-}
-
-function popInBounce(obj) {
-  obj.scale.setScalar(0.01);
-  obj.userData.popAnim = 0;
-  popAnims.push(obj);
-}
-
-// =========================================================
-// 9. HUMANOID CHARACTERS (PLAYER, CUSTOMERS, HR STAFF)
-// =========================================================
-function createCharacterMesh(shirtColor, hasCap = false, capColor = '#d97706') {
+function createArticulatedChar(shirtHex, apronHex = null, capHex = null) {
   const g = new THREE.Group();
-  const body = new THREE.Mesh(
-    new THREE.CapsuleGeometry(0.32, 0.58, 6, 12),
-    new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.5 })
-  );
-  body.position.y = 0.65;
-  body.castShadow = true;
-  g.add(body);
+  const skinMat = new THREE.MeshStandardMaterial({ color: '#f1c29b', roughness: 0.55 });
+  const shirtMat = new THREE.MeshStandardMaterial({ color: shirtHex, roughness: 0.45 });
+  const pantsMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.7 });
 
-  const head = new THREE.Mesh(
-    new THREE.SphereGeometry(0.28, 14, 14),
-    new THREE.MeshStandardMaterial({ color: '#e5b28a', roughness: 0.55 })
-  );
-  head.position.y = 1.38;
-  head.castShadow = true;
+  const leftLeg = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.28, 4, 8), pantsMat);
+  leftLeg.position.set(-0.14, 0.25, 0); leftLeg.castShadow = true;
+  const rightLeg = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.28, 4, 8), pantsMat);
+  rightLeg.position.set(0.14, 0.25, 0); rightLeg.castShadow = true;
+  g.add(leftLeg, rightLeg);
+
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.42, 6, 12), shirtMat);
+  torso.position.y = 0.80; torso.castShadow = true;
+  g.add(torso);
+
+  if (apronHex) {
+    const apron = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.46, 0.12), new THREE.MeshStandardMaterial({ color: apronHex, roughness: 0.5 }));
+    apron.position.set(0, 0.72, 0.22);
+    g.add(apron);
+  }
+
+  const leftArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.30, 4, 8), shirtMat);
+  leftArm.position.set(-0.36, 0.80, 0);
+  const rightArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.30, 4, 8), shirtMat);
+  rightArm.position.set(0.36, 0.80, 0);
+  g.add(leftArm, rightArm);
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.27, 14, 14), skinMat);
+  head.position.y = 1.42; head.castShadow = true;
   g.add(head);
 
-  if (hasCap) {
-    const cap = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.29, 0.31, 0.14, 12),
-      new THREE.MeshStandardMaterial({ color: capColor, roughness: 0.4 })
-    );
-    cap.position.y = 1.60;
-    g.add(cap);
+  // Cute Eyes
+  const eyeMat = new THREE.MeshBasicMaterial({ color: '#111827' });
+  const e1 = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), eyeMat);
+  e1.position.set(-0.09, 1.44, 0.23);
+  const e2 = e1.clone(); e2.position.x = 0.09;
+  g.add(e1, e2);
+
+  if (capHex) {
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.285, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.52), new THREE.MeshStandardMaterial({ color: capHex, roughness: 0.4 }));
+    cap.position.y = 1.46;
+    const brim = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.05, 0.26), new THREE.MeshStandardMaterial({ color: capHex }));
+    brim.position.set(0, 1.48, 0.22);
+    g.add(cap, brim);
   }
+
+  g.userData.animParts = { leftLeg, rightLeg, leftArm, rightArm, phase: 0 };
   return g;
 }
 
-const player = createCharacterMesh('#f97316', true, '#7c2d12');
-player.position.set(-1.5, 0, 2.5);
-scene.add(player);
-
-const playerStackGroup = new THREE.Group();
-playerStackGroup.position.set(0, 0.95, 0.45);
-player.add(playerStackGroup);
-
-const playerCarry = [];
-
-const playerRing = new THREE.Mesh(
-  new THREE.RingGeometry(0.45, 0.58, 24),
-  new THREE.MeshBasicMaterial({ color: '#fbbf24', side: THREE.DoubleSide })
-);
-playerRing.rotation.x = -Math.PI / 2;
-playerRing.position.y = 0.03;
-player.add(playerRing);
-
-function getMaxCarry() {
-  const boost = Date.now() < state.boostUntil ? 2 : 0;
-  return 3 + state.playerCapLv + boost;
+function animateWalk(charMesh, moving, dt) {
+  const p = charMesh.userData.animParts;
+  if (!p) return;
+  if (moving) {
+    p.phase += dt * 13;
+    const s = Math.sin(p.phase) * 0.55;
+    p.leftLeg.rotation.x = s;
+    p.rightLeg.rotation.x = -s;
+    p.leftArm.rotation.x = -s * 0.8;
+    p.rightArm.rotation.x = s * 0.8;
+  } else {
+    p.leftLeg.rotation.x *= 0.8;
+    p.rightLeg.rotation.x *= 0.8;
+    p.leftArm.rotation.x *= 0.8;
+    p.rightArm.rotation.x *= 0.8;
+  }
 }
 
-function pushToPlayerStack(type) {
-  if (playerCarry.length >= getMaxCarry()) return false;
-  let modelKey = 'kulhad_chai';
-  if (type === 'samosa') modelKey = 'samosa_plate';
-  else if (type === 'parcel') modelKey = 'parcel_box';
-  else if (type === 'delivery') modelKey = 'delivery_box';
-  else if (type === 'dirty') modelKey = 'samosa_plate';
+const player = createArticulatedChar('#ef4444', '#ffffff', '#b91c1c');
+player.position.set(0, 0, 8.2);
+scene.add(player);
 
-  const m = spawnModel(modelKey, new THREE.Vector3(0, playerCarry.length * 0.34, 0), 0, type === 'dirty' ? 0.78 : 0.92);
-  if (type === 'dirty') tintModel(m, '#64748b');
-  playerStackGroup.add(m);
+// Golden Guiding Floor Arrow under Player!
+const guideArrowGroup = new THREE.Group();
+const arrowCone = new THREE.Mesh(
+  new THREE.ConeGeometry(0.24, 0.55, 3),
+  new THREE.MeshBasicMaterial({ color: '#facc15' })
+);
+arrowCone.rotation.x = Math.PI / 2;
+arrowCone.position.set(0, 0.08, 1.15);
+guideArrowGroup.add(arrowCone);
+scene.add(guideArrowGroup);
+
+const playerStack = new THREE.Group();
+playerStack.position.set(0, 0.95, 0.48);
+player.add(playerStack);
+const playerCarry = [];
+
+function getMaxCarry() {
+  return 3 + state.playerCapLv + (Date.now() < state.boostUntil ? 2 : 0);
+}
+
+function pushCarry(type) {
+  if (playerCarry.length >= getMaxCarry()) return false;
+  const keyMap = { chai: 'kulhad_chai', samosa: 'samosa_plate', parcel: 'parcel_box', delivery: 'delivery_box', dirty: 'samosa_plate' };
+  const m = spawnModel(keyMap[type] || 'kulhad_chai', new THREE.Vector3(0, playerCarry.length * 0.34, 0), 0, type === 'dirty' ? 0.78 : 0.92);
+  if (type === 'dirty') tintObj(m, '#64748b');
+  playerStack.add(m);
   playerCarry.push({ type, mesh: m });
   SFX.pick();
   updateCarryUI();
   return true;
 }
 
-function popFromPlayerStack(wantedType = null) {
+function popCarry(wanted = null) {
   let idx = -1;
-  if (wantedType) {
-    for (let i = playerCarry.length - 1; i >= 0; i--) {
-      if (playerCarry[i].type === wantedType) { idx = i; break; }
-    }
-  } else if (playerCarry.length > 0) {
-    idx = playerCarry.length - 1;
-  }
+  if (wanted) {
+    for (let i = playerCarry.length - 1; i >= 0; i--) { if (playerCarry[i].type === wanted) { idx = i; break; } }
+  } else if (playerCarry.length > 0) idx = playerCarry.length - 1;
   if (idx === -1) return null;
-  const [item] = playerCarry.splice(idx, 1);
-  playerStackGroup.remove(item.mesh);
-  playerCarry.forEach((it, k) => { it.mesh.position.y = k * 0.34; });
+  const [it] = playerCarry.splice(idx, 1);
+  playerStack.remove(it.mesh);
+  playerCarry.forEach((x, k) => { x.mesh.position.y = k * 0.34; });
   updateCarryUI();
-  return item.type;
+  return it.type;
 }
 
 function updateCarryUI() {
-  const badge = document.getElementById('carryBadge');
-  if (playerCarry.length === 0) {
-    badge.classList.add('hidden');
-  } else {
-    badge.classList.remove('hidden');
-    badge.textContent = `${state.lang === 'hi' ? 'हाथ में' : 'Stack'}: ${playerCarry.length} / ${getMaxCarry()}`;
+  const b = document.getElementById('carryBadge');
+  if (playerCarry.length === 0) b.classList.add('hidden');
+  else {
+    b.classList.remove('hidden');
+    b.textContent = `${state.lang === 'hi' ? 'हाथ में' : 'Stack'} ${playerCarry.length}/${getMaxCarry()}`;
   }
 }
 
 // =========================================================
-// 10. STATIONS, FLOOR UNLOCK PADS & WORLD OBJECTS
+// 10. VFX & POP-IN ANIMATIONS
 // =========================================================
-const unlockPads = [];
+const vfxList = [];
+const popAnims = [];
+function spawnBurst(pos, hex = '#fbbf24', count = 16) {
+  const geo = new THREE.BoxGeometry(0.15, 0.15, 0.15);
+  const mat = new THREE.MeshBasicMaterial({ color: hex });
+  for (let i = 0; i < count; i++) {
+    const p = new THREE.Mesh(geo, mat);
+    p.position.copy(pos).add(new THREE.Vector3(0, 0.7, 0));
+    scene.add(p);
+    vfxList.push({ mesh: p, vel: new THREE.Vector3((Math.random() - 0.5) * 5, 3 + Math.random() * 4, (Math.random() - 0.5) * 5), life: 0.75 });
+  }
+}
+function popIn(obj) { obj.scale.setScalar(0.01); obj.userData.popT = 0; popAnims.push(obj); }
+
+// =========================================================
+// 11. WORLD BUILDER — STRICTLY ONE PAD AT A TIME!
+// =========================================================
 const diningTables = [];
 const cashPiles = [];
 const floorBonuses = [];
 const staffEntities = [];
-
 const chaiStock = [];
 const samosaStock = [];
 const parcelStock = [];
 const deliveryStock = [];
+const driveThruCars = [];
 
 let chaiBadge, samosaBadge, parcelBadge, deliveryBadge;
 let servingCounterObj = null;
-const driveThruCars = [];
-
-function createFloorPad(id, enLabel, hiLabel, cost, pos, colorHex, onUnlock) {
-  if (state.unlockedPads[id]) {
-    onUnlock(false);
-    return;
-  }
-  const group = new THREE.Group();
-  group.position.copy(pos);
-
-  const plate = new THREE.Mesh(
-    new THREE.BoxGeometry(2.1, 0.08, 2.1),
-    new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.4, emissive: colorHex, emissiveIntensity: 0.25 })
-  );
-  plate.position.y = 0.04;
-  group.add(plate);
-
-  const paid = state.padPaid[id] || 0;
-  const rem = Math.max(0, cost - paid);
-  const badge = createFloatingBadge(`${enLabel} ₹${rem}`, '#0f172a', '#fde68a', 2.2);
-  badge.position.set(0, 1.35, 0);
-  group.add(badge);
-
-  scene.add(group);
-  unlockPads.push({ id, enLabel, hiLabel, cost, paid, pos, group, badge, onUnlock, done: false });
-}
+let activePad = null;
 
 function addCashDrop(pos, amount) {
-  const m = spawnModel('rupee_bundle', pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 0.5, 0.02, (Math.random() - 0.5) * 0.5)), Math.random() * Math.PI, 1.15);
+  const m = spawnModel('rupee_bundle', pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 0.45, 0.02, (Math.random() - 0.5) * 0.45)), Math.random() * Math.PI, 1.15);
   scene.add(m);
   cashPiles.push({ mesh: m, pos: m.position.clone(), amount });
 }
 
-function spawnFloorBonus() {
-  if (floorBonuses.length >= 2) return;
-  const isSafe = Math.random() > 0.5;
-  const key = isSafe ? 'cash_safe' : 'money_sack';
-  const reward = (isSafe ? 260 : 180) + state.level * 25;
-  const pos = new THREE.Vector3(-6 + Math.random() * 11, 0, 1.5 + Math.random() * 4.5);
-  const m = spawnModel(key, pos, Math.random() * 0.8, 1.0);
-  const badge = createFloatingBadge(`₹${reward}`, '#15803d', '#ffffff', 1.25);
-  badge.position.set(0, 1.35, 0);
-  m.add(badge);
-  scene.add(m);
-  popInBounce(m);
-  floorBonuses.push({ mesh: m, pos, reward });
-}
-
-function buildWorld() {
-  scene.add(spawnModel('prep_counter', new THREE.Vector3(-5.8, 0, -6.2), Math.PI / 2, 1.1));
-  scene.add(spawnModel('chai_machine', new THREE.Vector3(-5.8, 1.08, -6.2), Math.PI / 2, 1.0));
-  chaiBadge = createFloatingBadge('CHAI 0/6', '#7c2d12', '#fde68a', 1.45);
-  chaiBadge.position.set(-5.8, 2.65, -6.2);
-  scene.add(chaiBadge);
-
-  servingCounterObj = spawnModel('serving_counter', new THREE.Vector3(-0.6, 0, -5.8), 0, 1.15);
-  scene.add(servingCounterObj);
-  applyCounterSkinVisual();
-
-  scene.add(spawnModel('trash_bin', new THREE.Vector3(-8.4, 0, -2.5), Math.PI / 2, 1.05));
-  scene.add(spawnModel('cleaner_cart', new THREE.Vector3(-8.2, 0, 0.2), Math.PI / 3, 1.0));
-  scene.add(spawnModel('potted_plant', new THREE.Vector3(-8.8, 0, 5.2), 0, 1.15));
-  scene.add(spawnModel('potted_plant', new THREE.Vector3(8.8, 0, 5.2), 0, 1.15));
-
-  addCashDrop(new THREE.Vector3(0, 0, 5.8), 100);
-  addCashDrop(new THREE.Vector3(0.6, 0, 5.8), 100);
-
-  createFloorPad('entrance', 'OPEN GATE', 'गेट खोलें', 120, new THREE.Vector3(0, 0, 6.8), '#22c55e', (isNew) => {
-    const arch = spawnModel('entrance_arch', new THREE.Vector3(0, 0, 6.9), 0, 1.1);
-    scene.add(arch);
-    createHDSticker('WELCOME TAPRI', 'स्वागत टपरी', '#7c2d12', '#fde68a', 2.4, 0.58, new THREE.Vector3(0, 3.05, 7.05));
-    if (isNew) {
-      popInBounce(arch);
-      spawnBurst(new THREE.Vector3(0, 1.2, 6.9), '#ef4444', 22);
-      spawnBurst(new THREE.Vector3(0, 1.6, 6.9), '#fbbf24', 22);
-      showToast(state.lang === 'hi' ? '🎉 टपरी का उद्घाटन हो गया!' : '🎉 Grand Opening Complete!');
-    }
-  });
-
-  createFloorPad('table1', 'TABLE 1', 'टेबल 1', 150, new THREE.Vector3(-3.8, 0, 0.8), '#3b82f6', (isNew) => {
-    const grp = new THREE.Group();
-    grp.position.set(-3.8, 0, 0.8);
-    grp.add(spawnModel('table', new THREE.Vector3(0, 0, 0), 0, 1.05));
-    grp.add(spawnModel('chair', new THREE.Vector3(-1.1, 0, 0), Math.PI / 2, 1.0));
-    grp.add(spawnModel('chair', new THREE.Vector3(1.1, 0, 0), -Math.PI / 2, 1.0));
-    scene.add(grp);
-    if (isNew) popInBounce(grp);
-    diningTables.push({ id: 'table1', pos: new THREE.Vector3(-3.8, 0, 0.8), seats: [new THREE.Vector3(-4.9, 0, 0.8), new THREE.Vector3(-2.7, 0, 0.8)], occupant: null, dirty: false, dirtyMesh: null });
-  });
-
-  createFloorPad('samosa', 'SAMOSA', 'समोसा भट्टी', 240, new THREE.Vector3(-5.8, 0, -3.2), '#f97316', (isNew) => {
-    const p2 = spawnModel('prep_counter', new THREE.Vector3(-5.8, 0, -3.2), Math.PI / 2, 1.1);
-    const kadhai = spawnModel('kadhai_samosa', new THREE.Vector3(-5.8, 1.08, -3.2), Math.PI / 2, 1.0);
-    scene.add(p2, kadhai);
-    samosaBadge = createFloatingBadge('SAMOSA 0/6', '#9a3412', '#fde68a', 1.45);
-    samosaBadge.position.set(-5.8, 2.65, -3.2);
-    scene.add(samosaBadge);
-    if (isNew) { popInBounce(p2); popInBounce(kadhai); }
-  });
-
-  createFloorPad('table2', 'TABLE 2', 'टेबल 2', 320, new THREE.Vector3(0.4, 0, 0.8), '#3b82f6', (isNew) => {
-    const grp = new THREE.Group();
-    grp.position.set(0.4, 0, 0.8);
-    grp.add(spawnModel('table', new THREE.Vector3(0, 0, 0), 0, 1.25));
-    grp.add(spawnModel('chair', new THREE.Vector3(-1.3, 0, 0), Math.PI / 2, 1.0));
-    grp.add(spawnModel('chair', new THREE.Vector3(1.3, 0, 0), -Math.PI / 2, 1.0));
-    grp.add(spawnModel('chair', new THREE.Vector3(0, 0, 1.05), Math.PI, 1.0));
-    scene.add(grp);
-    if (isNew) popInBounce(grp);
-    diningTables.push({ id: 'table2', pos: new THREE.Vector3(0.4, 0, 0.8), seats: [new THREE.Vector3(-0.9, 0, 0.8), new THREE.Vector3(1.7, 0, 0.8)], occupant: null, dirty: false, dirtyMesh: null });
-  });
-
-  createFloorPad('bistro', 'BISTRO', 'बिस्ट्रो सीट', 400, new THREE.Vector3(-3.8, 0, 3.8), '#06b6d4', (isNew) => {
-    const b1 = spawnModel('bistro_table', new THREE.Vector3(-3.8, 0, 3.8), 0, 1.05);
-    const c1 = spawnModel('chair', new THREE.Vector3(-4.8, 0, 3.8), Math.PI / 2, 0.95);
-    const cooler = spawnModel('beverage_cooler', new THREE.Vector3(-8.5, 0, -5.8), Math.PI / 2, 1.05);
-    scene.add(b1, c1, cooler);
-    createHDSticker('COLD DRINKS', 'ठंडा पेय', '#0369a1', '#ffffff', 1.1, 0.32, new THREE.Vector3(-7.9, 2.05, -5.8), Math.PI / 2);
-    if (isNew) { popInBounce(b1); popInBounce(cooler); }
-    diningTables.push({ id: 'bistro', pos: new THREE.Vector3(-3.8, 0, 3.8), seats: [new THREE.Vector3(-4.8, 0, 3.8)], occupant: null, dirty: false, dirtyMesh: null });
-  });
-
-  createFloorPad('hrOffice', 'HR OFFICE', 'HR ऑफिस', 480, new THREE.Vector3(7.4, 0, -5.5), '#8b5cf6', (isNew) => {
-    const desk = spawnModel('office_desk', new THREE.Vector3(7.6, 0, -6.0), -Math.PI / 2, 1.05);
-    const shelf = spawnModel('office_bookshelf', new THREE.Vector3(8.8, 0, -8.1), 0, 1.05);
-    scene.add(desk, shelf);
-    if (isNew) { popInBounce(desk); popInBounce(shelf); }
-  });
-
-  createFloorPad('packaging', 'PARCEL', 'पार्सल काउंटर', 620, new THREE.Vector3(4.2, 0, -1.5), '#dc2626', (isNew) => {
-    const pack = spawnModel('packaging_table', new THREE.Vector3(4.2, 0, -1.5), -Math.PI / 2, 1.1);
-    const pickup = spawnModel('pickup_counter', new THREE.Vector3(4.2, 0, 2.2), -Math.PI / 2, 1.05);
-    scene.add(pack, pickup);
-    createHDSticker('PICKUP', 'पार्सल पिकअप', '#1e3a8a', '#ffffff', 1.65, 0.42, new THREE.Vector3(3.75, 2.15, 2.2), -Math.PI / 2);
-    parcelBadge = createFloatingBadge('PARCEL 0/6', '#991b1b', '#fde68a', 1.4);
-    parcelBadge.position.set(4.2, 2.4, -1.5);
-    scene.add(parcelBadge);
-    if (isNew) { popInBounce(pack); popInBounce(pickup); }
-  });
-
-  createFloorPad('driveThru', 'DRIVE THRU', 'ड्राइव थ्रू', 850, new THREE.Vector3(5.6, 0, 7.6), '#0284c7', (isNew) => {
-    const board = spawnModel('drivethru_board', new THREE.Vector3(-6.2, 0, 9.2), 0, 1.05);
-    const win = spawnModel('drivethru_window', new THREE.Vector3(5.6, 0, 7.6), 0, 1.05);
-    scene.add(board, win);
-    createHDSticker('DRIVE THRU', 'ड्राइव थ्रू', '#0f172a', '#38bdf8', 1.9, 0.48, new THREE.Vector3(-6.2, 2.35, 9.55));
-    createHDSticker('ORDER PICKUP', 'ऑर्डर पिकअप', '#1e3a8a', '#fde68a', 2.0, 0.45, new THREE.Vector3(5.6, 2.55, 8.95));
-    if (isNew) { popInBounce(board); popInBounce(win); }
-    spawnDriveThruVehicle();
-  });
-
-  createFloorPad('deliveryZone', 'DELIVERY', 'डिलीवरी ज़ोन', 1100, new THREE.Vector3(7.6, 0, 2.0), '#ea580c', (isNew) => {
-    const conv = spawnModel('delivery_conveyor', new THREE.Vector3(7.6, 0, 2.0), -Math.PI / 2, 1.05);
-    scene.add(conv);
-    deliveryBadge = createFloatingBadge('DELIVERY 0/6', '#1d4ed8', '#fde68a', 1.45);
-    deliveryBadge.position.set(7.6, 2.45, 2.0);
-    scene.add(deliveryBadge);
-    if (isNew) popInBounce(conv);
-  });
-
-  state.staff.forEach((s) => spawnStaffEntity(s.id, s.lv));
-}
-
-function applyCounterSkinVisual() {
+function applyCounterSkin() {
   if (!servingCounterObj) return;
-  const skin = COUNTER_SKINS.find((s) => s.id === state.counterSkin) || COUNTER_SKINS[0];
-  if (skin.id !== 'wood') tintModel(servingCounterObj, skin.tint);
+  const sk = COUNTER_SKINS.find((s) => s.id === state.counterSkin) || COUNTER_SKINS[0];
+  if (sk.id !== 'wood') tintObj(servingCounterObj, sk.tint);
+}
+
+function buildStepObject(id, animate = true) {
+  const anim = (o) => { if (animate) popIn(o); return o; };
+
+  if (id === 'gate') {
+    const arch = anim(spawnModel('entrance_arch', new THREE.Vector3(0, 0, 6.9), 0, 1.08));
+    scene.add(arch);
+    createHDSticker('WELCOME TAPRI', 'स्वागत टपरी', '#7c2d12', '#fde68a', 2.4, 0.58, new THREE.Vector3(0, 3.0, 7.05));
+    scene.add(anim(spawnModel('potted_plant', new THREE.Vector3(-3.0, 0, 6.8), 0, 1.05)));
+    scene.add(anim(spawnModel('potted_plant', new THREE.Vector3(3.0, 0, 6.8), 0, 1.05)));
+    if (animate) {
+      spawnBurst(new THREE.Vector3(0, 1.2, 6.9), '#ef4444', 20);
+      spawnBurst(new THREE.Vector3(0, 1.5, 6.9), '#fbbf24', 20);
+      showToast(state.lang === 'hi' ? '🎉 टपरी का उद्घाटन!' : '🎉 Grand Opening Ribbon Cut!');
+    }
+  } else if (id === 'chaiStation') {
+    scene.add(anim(spawnModel('prep_counter', new THREE.Vector3(-5.8, 0, -5.8), Math.PI / 2, 1.1)));
+    scene.add(anim(spawnModel('chai_machine', new THREE.Vector3(-5.8, 1.08, -5.8), Math.PI / 2, 1.0)));
+    chaiBadge = createEmoteSprite('CHAI 0/6', '#7c2d12', '#fde68a', 1.35);
+    chaiBadge.position.set(-5.8, 2.55, -5.8);
+    scene.add(chaiBadge);
+  } else if (id === 'billingDesk') {
+    servingCounterObj = anim(spawnModel('serving_counter', new THREE.Vector3(-0.6, 0, -5.8), 0, 1.15));
+    scene.add(servingCounterObj);
+    applyCounterSkin();
+    if (animate) showToast(state.lang === 'hi' ? '🚶 ग्राहक आने शुरू हो गए!' : '🚶 Customers are coming in!');
+  } else if (id === 'table1') {
+    const g = new THREE.Group(); g.position.set(-3.8, 0, 0.8);
+    g.add(spawnModel('table', new THREE.Vector3(0, 0, 0), 0, 1.05));
+    g.add(spawnModel('chair', new THREE.Vector3(-1.1, 0, 0), Math.PI / 2, 1.0));
+    g.add(spawnModel('chair', new THREE.Vector3(1.1, 0, 0), -Math.PI / 2, 1.0));
+    scene.add(anim(g));
+    diningTables.push({ id: 'table1', pos: new THREE.Vector3(-3.8, 0, 0.8), seat: new THREE.Vector3(-4.9, 0, 0.8), occupant: null, dirty: false, dirtyMesh: null });
+  } else if (id === 'trashBin') {
+    scene.add(anim(spawnModel('trash_bin', new THREE.Vector3(-8.2, 0, -2.0), Math.PI / 2, 1.05)));
+    scene.add(anim(spawnModel('cleaner_cart', new THREE.Vector3(-8.2, 0, 0.6), Math.PI / 3, 1.0)));
+  } else if (id === 'samosa') {
+    scene.add(anim(spawnModel('prep_counter', new THREE.Vector3(-5.8, 0, -2.4), Math.PI / 2, 1.1)));
+    scene.add(anim(spawnModel('kadhai_samosa', new THREE.Vector3(-5.8, 1.08, -2.4), Math.PI / 2, 1.0)));
+    samosaBadge = createEmoteSprite('SAMOSA 0/6', '#9a3412', '#fde68a', 1.4);
+    samosaBadge.position.set(-5.8, 2.55, -2.4);
+    scene.add(samosaBadge);
+  } else if (id === 'table2') {
+    const g = new THREE.Group(); g.position.set(0.6, 0, 0.8);
+    g.add(spawnModel('table', new THREE.Vector3(0, 0, 0), 0, 1.25));
+    g.add(spawnModel('chair', new THREE.Vector3(-1.3, 0, 0), Math.PI / 2, 1.0));
+    g.add(spawnModel('chair', new THREE.Vector3(1.3, 0, 0), -Math.PI / 2, 1.0));
+    g.add(spawnModel('chair', new THREE.Vector3(0, 0, 1.05), Math.PI, 1.0));
+    scene.add(anim(g));
+    diningTables.push({ id: 'table2', pos: new THREE.Vector3(0.6, 0, 0.8), seat: new THREE.Vector3(-0.7, 0, 0.8), occupant: null, dirty: false, dirtyMesh: null });
+  } else if (id === 'hrOffice') {
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.3, 6.2), new THREE.MeshStandardMaterial({ color: '#f1f5f9', roughness: 0.7 }));
+    wall.position.set(5.2, 1.15, -5.8);
+    scene.add(wall);
+    scene.add(anim(spawnModel('office_desk', new THREE.Vector3(7.5, 0, -5.8), -Math.PI / 2, 1.05)));
+    scene.add(anim(spawnModel('office_bookshelf', new THREE.Vector3(8.7, 0, -8.1), 0, 1.05)));
+    if (animate) showToast('👔 HR Tab Unlocked! Hire Staff Now!');
+  } else if (id === 'upgradeDesk') {
+    scene.add(anim(spawnModel('cash_safe', new THREE.Vector3(7.4, 0, -2.0), -Math.PI / 2, 1.05)));
+    if (animate) showToast('⚡ Upgrades & Skins Unlocked!');
+  } else if (id === 'bistro') {
+    scene.add(anim(spawnModel('bistro_table', new THREE.Vector3(-3.8, 0, 3.8), 0, 1.05)));
+    scene.add(anim(spawnModel('chair', new THREE.Vector3(-4.8, 0, 3.8), Math.PI / 2, 0.95)));
+    scene.add(anim(spawnModel('beverage_cooler', new THREE.Vector3(-8.6, 0, -5.8), Math.PI / 2, 1.05)));
+    createHDSticker('COLD DRINKS', 'ठंडा पेय', '#0369a1', '#ffffff', 1.1, 0.32, new THREE.Vector3(-8.0, 2.0, -5.8), Math.PI / 2);
+    diningTables.push({ id: 'bistro', pos: new THREE.Vector3(-3.8, 0, 3.8), seat: new THREE.Vector3(-4.8, 0, 3.8), occupant: null, dirty: false, dirtyMesh: null });
+  } else if (id === 'packaging') {
+    scene.add(anim(spawnModel('packaging_table', new THREE.Vector3(4.2, 0, -1.2), -Math.PI / 2, 1.1)));
+    scene.add(anim(spawnModel('pickup_counter', new THREE.Vector3(4.2, 0, 2.2), -Math.PI / 2, 1.05)));
+    createHDSticker('PICKUP', 'पार्सल पिकअप', '#1e3a8a', '#ffffff', 1.5, 0.38, new THREE.Vector3(3.6, 1.65, 2.2), -Math.PI / 2);
+    parcelBadge = createEmoteSprite('PARCEL 0/6', '#991b1b', '#fde68a', 1.35);
+    parcelBadge.position.set(4.2, 2.35, -1.2);
+    scene.add(parcelBadge);
+  } else if (id === 'driveThru') {
+    scene.add(anim(spawnModel('drivethru_board', new THREE.Vector3(-6.2, 0, 9.2), 0, 1.05)));
+    scene.add(anim(spawnModel('drivethru_window', new THREE.Vector3(5.6, 0, 7.6), 0, 1.05)));
+    createHDSticker('DRIVE THRU', 'ड्राइव थ्रू', '#0f172a', '#38bdf8', 1.9, 0.48, new THREE.Vector3(-6.2, 2.3, 9.55));
+    createHDSticker('ORDER PICKUP', 'ऑर्डर पिकअप', '#1e3a8a', '#fde68a', 2.0, 0.45, new THREE.Vector3(5.6, 2.5, 8.95));
+    spawnDriveThruVehicle();
+  } else if (id === 'deliveryZone') {
+    scene.add(anim(spawnModel('delivery_conveyor', new THREE.Vector3(7.5, 0, 2.2), -Math.PI / 2, 1.05)));
+    deliveryBadge = createEmoteSprite('DELIVERY 0/6', '#1d4ed8', '#fde68a', 1.4);
+    deliveryBadge.position.set(7.5, 2.4, 2.2);
+    scene.add(deliveryBadge);
+  }
+  updateDockLocks();
+}
+
+function refreshActivePad() {
+  if (activePad) { scene.remove(activePad.mesh); activePad = null; }
+  if (state.stepIndex >= UNLOCK_CHAIN.length) return;
+  const def = UNLOCK_CHAIN[state.stepIndex];
+  if (state.totalServed < def.reqServed) return; // Wait until player serves required customers!
+
+  const rem = Math.max(0, def.cost - state.stepPaid);
+  const mesh = createFlatPadMesh(state.lang === 'hi' ? def.hi : def.en, rem, def.color);
+  mesh.position.set(def.pos[0], 0.04, def.pos[2]);
+  scene.add(mesh);
+  activePad = { def, mesh, pos: new THREE.Vector3(...def.pos) };
+}
+
+function initWorld() {
+  // Rebuild only steps already unlocked
+  for (let i = 0; i < state.stepIndex && i < UNLOCK_CHAIN.length; i++) {
+    buildStepObject(UNLOCK_CHAIN[i].id, false);
+  }
+  // If brand new game, drop starter cash bundle outside entrance!
+  if (state.stepIndex === 0) {
+    addCashDrop(new THREE.Vector3(0, 0, 7.8), 100);
+    addCashDrop(new THREE.Vector3(0.65, 0, 7.8), 120);
+  }
+  state.staff.forEach((s) => spawnStaffEntity(s.id, s.lv));
+  refreshActivePad();
+  updateDockLocks();
 }
 
 // =========================================================
-// 11. CUSTOMERS AI & DRIVE-THRU VEHICLES
+// 12. CUSTOMERS, DRIVE-THRU & STAFF AI
 // =========================================================
 const customers = [];
-const SHIRT_COLORS = ['#ef4444', '#3b82f6', '#10b981', '#a855f7', '#ec4899', '#14b8a6', '#f59e0b'];
+const SHIRT_PALETTE = ['#3b82f6', '#10b981', '#a855f7', '#ec4899', '#14b8a6', '#f59e0b'];
 
 function spawnCustomer() {
-  if (customers.length >= (state.unlockedPads.table2 ? 6 : 4)) return;
+  if (!isUnlocked('billingDesk')) return; // No customers before billing desk opens!
+  const cap = isUnlocked('table2') ? 5 : 3;
+  if (customers.length >= cap) return;
+
   const isLive = state.level >= 3 && Math.random() < 0.16;
-  const isSleeper = Math.random() < 0.22;
-  const mesh = createCharacterMesh(isLive ? '#ec4899' : SHIRT_COLORS[Math.floor(Math.random() * SHIRT_COLORS.length)], isLive, '#111827');
-  mesh.position.set(-0.5 + (Math.random() - 0.5) * 1.4, 0, 9.0);
+  const isSleeper = diningTables.length > 0 && Math.random() < 0.22;
+  const mesh = createArticulatedChar(isLive ? '#ec4899' : SHIRT_PALETTE[Math.floor(Math.random() * SHIRT_PALETTE.length)], null, isLive ? '#111827' : null);
+  mesh.position.set(-0.4 + (Math.random() - 0.5) * 1.2, 0, 9.2);
   scene.add(mesh);
 
-  const wantSamosa = state.unlockedPads.samosa && Math.random() < 0.45;
-  const want = wantSamosa ? 'samosa' : 'chai';
-  const badge = createFloatingBadge(isLive ? '🔴 LIVE' : (want === 'chai' ? '☕' : '🥟'), isLive ? '#dc2626' : '#0f172a', '#ffffff', isLive ? 1.35 : 0.95);
+  const want = (isUnlocked('samosa') && Math.random() < 0.45) ? 'samosa' : 'chai';
+  const badge = createEmoteSprite(isLive ? '🔴 LIVE' : (want === 'chai' ? '☕' : '🥟'), isLive ? '#dc2626' : '#ffffff', isLive ? '#ffffff' : '#1e293b', isLive ? 1.3 : 0.9);
   badge.position.set(0, 2.15, 0);
   mesh.add(badge);
 
-  customers.push({
-    mesh, badge, want, isLive, isSleeper,
-    state: 'toCounter',
-    patience: 26,
-    eatTimer: 4.5,
-    table: null
-  });
+  customers.push({ mesh, badge, want, isLive, isSleeper, state: 'toCounter', patience: 30, eatTimer: 4.5, table: null });
 }
 
 function spawnDriveThruVehicle() {
-  if (!state.unlockedPads.driveThru || driveThruCars.length >= 2) return;
+  if (!isUnlocked('driveThru') || driveThruCars.length >= 2) return;
   const isAuto = Math.random() < 0.45;
   const m = spawnModel(isAuto ? 'auto_rickshaw' : 'indian_car', new THREE.Vector3(-14, 0, 12.0), Math.PI / 2, 1.05);
-  if (!isAuto) {
-    const carTints = ['#ef4444', '#3b82f6', '#eab308', '#ec4899', '#ffffff'];
-    tintModel(m, carTints[Math.floor(Math.random() * carTints.length)]);
-  }
-  const badge = createFloatingBadge('📦 ORDER', '#0284c7', '#ffffff', 1.4);
+  if (!isAuto) tintObj(m, ['#ef4444', '#3b82f6', '#facc15', '#ffffff'][Math.floor(Math.random() * 4)]);
+  const badge = createEmoteSprite('📦 ORDER', '#0284c7', '#ffffff', 1.35);
   badge.position.set(0, 2.5, 0);
   m.add(badge);
   scene.add(m);
-  driveThruCars.push({ mesh: m, badge, stage: 'driveIn', stopX: 5.6 - driveThruCars.length * 4.5 });
+  driveThruCars.push({ mesh: m, badge, stage: 'driveIn', stopX: 5.6 - driveThruCars.length * 4.6 });
 }
 
-// =========================================================
-// 12. HR STAFF AI
-// =========================================================
 function spawnStaffEntity(id, lv) {
   const def = STAFF_ROSTER.find((r) => r.id === id);
   if (!def) return;
-  const existing = staffEntities.find((e) => e.id === id);
-  if (existing) {
-    existing.lv = lv;
-    existing.badge.userData.setText(`LV.${lv}`, '#1e3a8a', '#fde68a');
-    return;
-  }
-  const mesh = createCharacterMesh(def.color, true, '#0f172a');
+  const ex = staffEntities.find((e) => e.id === id);
+  if (ex) { ex.lv = lv; ex.badge.userData.setText(`LV.${lv}`, '#2563eb', '#ffffff'); return; }
+  const mesh = createArticulatedChar(def.color, '#ffffff', '#1e293b');
   mesh.position.set(6.4, 0, -4.5);
-  const badge = createFloatingBadge(`LV.${lv}`, '#1e3a8a', '#fde68a', 1.05);
+  const badge = createEmoteSprite(`LV.${lv}`, '#2563eb', '#ffffff', 1.0);
   badge.position.set(0, 2.15, 0);
   mesh.add(badge);
   scene.add(mesh);
@@ -884,7 +880,7 @@ function spawnStaffEntity(id, lv) {
 }
 
 // =========================================================
-// 13. TOUCH JOYSTICK + KEYBOARD CONTROLS
+// 13. JOYSTICK & KEYBOARD CONTROLS
 // =========================================================
 const joy = { active: false, id: null, ox: 0, oy: 0, dx: 0, dy: 0 };
 const joyZone = document.getElementById('joyZone');
@@ -896,10 +892,8 @@ window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 
 canvas.addEventListener('pointerdown', (e) => {
   initAudio();
-  joy.active = true;
-  joy.id = e.pointerId;
-  joy.ox = e.clientX;
-  joy.oy = e.clientY;
+  joy.active = true; joy.id = e.pointerId;
+  joy.ox = e.clientX; joy.oy = e.clientY;
   joy.dx = 0; joy.dy = 0;
   joyZone.style.left = `${e.clientX}px`;
   joyZone.style.top = `${e.clientY}px`;
@@ -909,29 +903,23 @@ canvas.addEventListener('pointerdown', (e) => {
 
 window.addEventListener('pointermove', (e) => {
   if (!joy.active || e.pointerId !== joy.id) return;
-  const vx = e.clientX - joy.ox;
-  const vy = e.clientY - joy.oy;
-  const maxR = 42;
-  const len = Math.hypot(vx, vy);
-  const clamped = Math.min(len, maxR);
-  const nx = len > 1 ? (vx / len) : 0;
-  const ny = len > 1 ? (vy / len) : 0;
-  joy.dx = nx * (clamped / maxR);
-  joy.dy = ny * (clamped / maxR);
-  joyKnob.style.transform = `translate(${nx * clamped}px, ${ny * clamped}px)`;
+  const vx = e.clientX - joy.ox, vy = e.clientY - joy.oy;
+  const maxR = 40, len = Math.hypot(vx, vy), cl = Math.min(len, maxR);
+  const nx = len > 1 ? vx / len : 0, ny = len > 1 ? vy / len : 0;
+  joy.dx = nx * (cl / maxR); joy.dy = ny * (cl / maxR);
+  joyKnob.style.transform = `translate(${nx * cl}px, ${ny * cl}px)`;
 });
 
-function endJoy(e) {
+function stopJoy(e) {
   if (!joy.active || e.pointerId !== joy.id) return;
-  joy.active = false;
-  joy.dx = 0; joy.dy = 0;
+  joy.active = false; joy.dx = 0; joy.dy = 0;
   joyZone.classList.add('hidden');
 }
-window.addEventListener('pointerup', endJoy);
-window.addEventListener('pointercancel', endJoy);
+window.addEventListener('pointerup', stopJoy);
+window.addEventListener('pointercancel', stopJoy);
 
 // =========================================================
-// 14. LEVEL 1–20 XP, MISSIONS & HUD
+// 14. LEVEL 1–20 XP, DOCK LOCKS & MISSION GUIDE
 // =========================================================
 function xpForLevel(lv) { return 90 + lv * 55; }
 
@@ -941,30 +929,63 @@ function gainXP(amt) {
   while (state.xp >= xpForLevel(state.level) && state.level < state.maxLevel) {
     state.xp -= xpForLevel(state.level);
     state.level += 1;
-    state.gems += 5;
-    state.chips += 1;
-    state.tokens += 2;
-    SFX.level();
-    buzz(35);
-    spawnBurst(player.position, '#fbbf24', 24);
-    showToast(state.lang === 'hi' ? `⭐ लेवल ${state.level} पूरा! +5 💎 +1 ⚙️` : `⭐ Level ${state.level} Up! +5 💎 +1 ⚙️`);
+    state.gems += 5; state.chips += 1; state.tokens += 2;
+    SFX.level(); buzz(30);
+    spawnBurst(player.position, '#facc15', 22);
+    showToast(state.lang === 'hi' ? `⭐ लेवल ${state.level} पूरा! +5 💎` : `⭐ Level ${state.level}! +5 💎 +1 ⚙️`);
   }
-  updateHUD();
-  saveState();
+  updateHUD(); saveState();
 }
 
-function getCurrentMission() {
+function updateDockLocks() {
+  const hrBtn = document.getElementById('btnHR');
+  const upBtn = document.getElementById('btnUpgrade');
+  const skBtn = document.getElementById('btnSkins');
+
+  const hrOpen = isUnlocked('hrOffice');
+  hrBtn.classList.toggle('locked', !hrOpen);
+  hrBtn.querySelector('.d-ico').textContent = hrOpen ? '👔' : '🔒';
+
+  const upOpen = isUnlocked('upgradeDesk');
+  upBtn.classList.toggle('locked', !upOpen);
+  upBtn.querySelector('.d-ico').textContent = upOpen ? '⚡' : '🔒';
+
+  skBtn.classList.toggle('locked', !upOpen);
+  skBtn.querySelector('.d-ico').textContent = upOpen ? '🎨' : '🔒';
+}
+
+function getGuideTarget() {
   const hi = state.lang === 'hi';
-  if (!state.unlockedPads.entrance) return { txt: hi ? 'गेट खोलें (₹120 पैड पर खड़े हों)' : 'Open Tapri Gate (Stand on ₹120 Pad)', pos: new THREE.Vector3(0, 0, 6.8) };
-  if (!state.unlockedPads.table1) return { txt: hi ? 'पहली टेबल लगाएं (₹150)' : 'Install First Table (₹150)', pos: new THREE.Vector3(-3.8, 0, 0.8) };
-  if (state.totalServed < 2) return { txt: hi ? `चाय पिलाएं (${state.totalServed}/2)` : `Serve Kulhad Chai (${state.totalServed}/2)`, pos: new THREE.Vector3(-5.8, 0, -6.2) };
-  if (!state.unlockedPads.samosa) return { txt: hi ? 'समोसा भट्टी खोलें (₹240)' : 'Unlock Samosa Kadhai (₹240)', pos: new THREE.Vector3(-5.8, 0, -3.2) };
-  if (!state.unlockedPads.hrOffice) return { txt: hi ? 'HR ऑफिस खोलें (₹480)' : 'Open HR Office (₹480)', pos: new THREE.Vector3(7.4, 0, -5.5) };
-  if (!state.unlockedPads.packaging) return { txt: hi ? 'पार्सल काउंटर खोलें (₹620)' : 'Unlock Parcel Counter (₹620)', pos: new THREE.Vector3(4.2, 0, -1.5) };
-  if (!state.unlockedPads.driveThru) return { txt: hi ? 'ड्राइव थ्रू खोलें (₹850)' : 'Open Drive-Thru Lane (₹850)', pos: new THREE.Vector3(5.6, 0, 7.6) };
-  if (!state.unlockedPads.deliveryZone) return { txt: hi ? 'डिलीवरी ज़ोन खोलें (₹1100)' : 'Unlock Delivery Zone (₹1100)', pos: new THREE.Vector3(7.6, 0, 2.0) };
-  if (state.level < 20) return { txt: hi ? `अगली शॉप के लिए Level 20 तक पहुँचें (${state.level}/20)` : `Reach Level 20 for Next City (${state.level}/20)`, pos: new THREE.Vector3(-0.6, 0, -5.8) };
-  return { txt: hi ? '🎉 Level 20 पूरा! Map से नई शॉप खोलें!' : '🎉 Level 20 Complete! Open Next Shop in Map!', pos: new THREE.Vector3(0, 0, 0) };
+  if (cashPiles.length > 0 && state.stepIndex === 0) {
+    return { txt: hi ? 'बाहर पड़े पैसे उठाएं (₹)' : 'Collect starter ₹ Cash outside!', pos: cashPiles[0].pos };
+  }
+  if (activePad) {
+    const d = activePad.def;
+    const rem = Math.max(0, d.cost - state.stepPaid);
+    return { txt: hi ? `${d.hi} खोलें (₹${rem})` : `Unlock ${d.en} (₹${rem})`, pos: activePad.pos };
+  }
+  if (state.stepIndex < UNLOCK_CHAIN.length) {
+    const next = UNLOCK_CHAIN[state.stepIndex];
+    if (state.totalServed < next.reqServed) {
+      return {
+        txt: hi ? `ग्राहकों को चाय/समोसा दें (${state.totalServed}/${next.reqServed})` : `Serve Customers (${state.totalServed}/${next.reqServed})`,
+        pos: playerCarry.length > 0 ? new THREE.Vector3(-0.6, 0, -5.8) : new THREE.Vector3(-5.8, 0, -5.8)
+      };
+    }
+  }
+  if (state.level < 20) {
+    return { txt: hi ? `नई सिटी के लिए Level 20 तक पहुँचें (${state.level}/20)` : `Reach Level 20 for Next City (${state.level}/20)`, pos: new THREE.Vector3(-0.6, 0, -5.8) };
+  }
+  return { txt: hi ? '🎉 Level 20 पूरा! Map से नई शॉप खोलें!' : '🎉 Level 20 Done! Open Next City in Map!', pos: new THREE.Vector3(0, 0, 0) };
+}
+
+function formatTimer(ms) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  if (h > 0) return `${h}h ${m}m`;
+  return `${m}m ${sec}s`;
 }
 
 let toastTimer = null;
@@ -973,35 +994,47 @@ function showToast(msg) {
   box.textContent = msg;
   box.classList.remove('hidden');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+  toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
 }
 
 function updateHUD() {
-  document.getElementById('levelBadge').textContent = `★ ${state.level}`;
   const req = xpForLevel(state.level);
+  document.getElementById('levelBadge').textContent = state.level;
   const pct = state.level >= state.maxLevel ? 100 : Math.min(100, Math.round((state.xp / req) * 100));
   document.getElementById('xpFill').style.width = `${pct}%`;
-  document.getElementById('levelCapText').textContent = `Lv. ${state.level} / ${state.maxLevel}`;
+  document.getElementById('xpText').textContent = state.level >= state.maxLevel ? 'MAX 20' : `${state.xp}/${req}`;
   document.getElementById('cashVal').textContent = Math.floor(state.cash);
   document.getElementById('gemsVal').textContent = Math.floor(state.gems);
   document.getElementById('tokensVal').textContent = Math.floor(state.tokens);
   document.getElementById('chipsVal').textContent = Math.floor(state.chips);
   document.getElementById('langTag').textContent = state.lang === 'hi' ? 'हिं' : 'EN';
-  document.getElementById('missionText').textContent = getCurrentMission().txt;
+  document.getElementById('missionText').textContent = getGuideTarget().txt;
 
-  const boostBtn = document.getElementById('btnBoost');
+  // Daily 24h cooldown tag
+  const dailyRem = (state.lastDailyClaim + 86400000) - Date.now();
+  const dBtn = document.getElementById('btnDaily');
+  if (dailyRem > 0) {
+    document.getElementById('dailyTimerTag').textContent = formatTimer(dailyRem);
+    dBtn.classList.remove('notif-bang');
+  } else {
+    document.getElementById('dailyTimerTag').textContent = 'DAILY';
+    dBtn.classList.add('notif-bang');
+  }
+
+  // Boost timer
   const remBoost = Math.max(0, Math.ceil((state.boostUntil - Date.now()) / 1000));
+  const bBtn = document.getElementById('btnBoost');
   if (remBoost > 0) {
-    boostBtn.classList.add('active');
+    bBtn.classList.add('active');
     document.getElementById('boostTag').textContent = `${remBoost}s`;
   } else {
-    boostBtn.classList.remove('active');
-    document.getElementById('boostTag').textContent = '2x';
+    bBtn.classList.remove('active');
+    document.getElementById('boostTag').textContent = '2X';
   }
 }
 
 // =========================================================
-// 15. MODALS
+// 15. GLOSSY CASUAL MODALS (ZERO EXPLOITS!)
 // =========================================================
 const modalOverlay = document.getElementById('modalOverlay');
 const modalTitle = document.getElementById('modalTitle');
@@ -1014,72 +1047,179 @@ function openModal(title, html) {
   modalOverlay.classList.remove('hidden');
 }
 
-function openOfflineReward(customAmt = null) {
-  const elapsedSec = Math.min(3600, Math.max(30, Math.floor((Date.now() - state.lastSave) / 1000)));
-  const baseAmt = customAmt || Math.round(120 + state.level * 25 + elapsedSec * 0.2);
+// Triggers ONLY automatically after genuine away time (> 60 sec)
+function openOfflineReward(awaySec) {
+  const baseAmt = Math.round(80 + state.level * 22 + Math.min(3600, awaySec) * 0.25);
   openModal(
     '🎁 OFFLINE REWARD',
     `
-      <div class="offline-banner">
-        <div>${state.lang === 'hi' ? 'आपकी गैर-मौजूदगी में टपरी की कमाई' : 'Tapri earned while you were away!'}</div>
+      <div class="offline-hero">
+        <div class="offline-gift">🎁💵</div>
+        <div style="font-size:12px;font-weight:800;color:#78350f">Welcome back! Tapri earned while you were away</div>
         <div class="offline-amt">₹ ${baseAmt}</div>
       </div>
-      <div class="btn-split">
-        <button class="btn-primary" id="offGems">💎 30 • x2 (₹${baseAmt * 2})</button>
-        <button class="btn-blue" id="offFree">▶ FREE • x2 (₹${baseAmt * 2})</button>
+      <div class="split-2">
+        <button class="g-btn g-orange" id="offGems"><span class="x2-tag">REWARD x2</span>💎 30</button>
+        <button class="g-btn g-blue" id="offFree"><span class="x2-tag">REWARD x2</span>▶ FREE</button>
       </div>
-      <button class="btn-green" style="width:100%" id="offClaim">CLAIM ₹${baseAmt}</button>
+      <button class="claim-link" id="offClaim">CLAIM ₹${baseAmt}</button>
     `
   );
-  document.getElementById('offClaim').onclick = () => { state.cash += baseAmt; SFX.cash(); gainXP(20); modalOverlay.classList.add('hidden'); };
+  const done = (amt) => {
+    state.cash += amt;
+    saveState(); // Resets lastSave so it cannot be claimed twice!
+    SFX.cash(); gainXP(20);
+    modalOverlay.classList.add('hidden');
+  };
+  document.getElementById('offClaim').onclick = () => done(baseAmt);
   document.getElementById('offGems').onclick = () => {
     if (state.gems < 30) return showToast('Need 30 💎 Gems!');
-    state.gems -= 30; state.cash += baseAmt * 2; SFX.cash(); gainXP(35); modalOverlay.classList.add('hidden');
+    state.gems -= 30; done(baseAmt * 2);
   };
-  document.getElementById('offFree').onclick = () => { state.cash += baseAmt * 2; SFX.cash(); gainXP(35); showToast('🎉 2x Reward Claimed!'); modalOverlay.classList.add('hidden'); };
+  document.getElementById('offFree').onclick = () => done(baseAmt * 2);
+}
+
+// 7-Day Daily Calendar with REAL 24-Hour Cooldown!
+function openDailyModal() {
+  const now = Date.now();
+  const rem = (state.lastDailyClaim + 86400000) - now;
+  const canClaim = rem <= 0;
+
+  const tiles = DAILY_REWARDS.map((r) => {
+    const done = r.day < state.dailyDay;
+    const curr = r.day === state.dailyDay;
+    return `
+      <div class="day-tile ${done ? 'done' : ''} ${curr ? 'curr' : ''} ${r.day === 7 ? 'day7' : ''}">
+        <div style="color:#b45309">DAY ${r.day}</div>
+        <div style="font-size:16px;margin:3px 0">${done ? '✅' : '🎁'}</div>
+        <div>₹${r.cash}</div>
+        <div style="color:#db2777">+${r.gems} 💎</div>
+      </div>
+    `;
+  }).join('');
+
+  const todayDef = DAILY_REWARDS[state.dailyDay - 1];
+  openModal(
+    '📅 7-DAY DAILY REWARD',
+    `
+      <div class="day-grid">${tiles}</div>
+      <button class="g-btn g-green" style="width:100%" id="claimDailyBtn" ${canClaim ? '' : 'disabled'}>
+        ${canClaim ? `CLAIM DAY ${state.dailyDay} (₹${todayDef.cash} + ${todayDef.gems}💎)` : `Next Reward in ${formatTimer(rem)}`}
+      </button>
+    `
+  );
+  if (canClaim) {
+    document.getElementById('claimDailyBtn').onclick = () => {
+      state.cash += todayDef.cash;
+      state.gems += todayDef.gems;
+      state.lastDailyClaim = Date.now();
+      state.dailyDay = (state.dailyDay % 7) + 1;
+      SFX.level(); gainXP(25); saveState(); updateHUD();
+      openDailyModal();
+    };
+  }
+}
+
+// Shop with REAL 3-Minute Cooldown on Free Pack!
+function openShopModal() {
+  const rem = (state.lastFreeShopClaim + 180000) - Date.now();
+  const canFree = rem <= 0;
+  openModal(
+    '🏪 TAPRI SHOP',
+    `
+      <div class="item-card">
+        <div><b>💵 Starter Cash Bundle</b><small>Exchange 15 💎 → ₹500</small></div>
+        <button class="g-btn g-orange" id="buyCashBtn">15 💎</button>
+      </div>
+      <div class="item-card">
+        <div><b>☕ Free Tapri Gift Pack</b><small>+5 ☕ Tokens &amp; +5 💎 (3 min cooldown)</small></div>
+        <button class="g-btn g-blue" id="freeGiftBtn" ${canFree ? '' : 'disabled'}>${canFree ? '▶ FREE' : formatTimer(rem)}</button>
+      </div>
+    `
+  );
+  document.getElementById('buyCashBtn').onclick = () => {
+    if (state.gems < 15) return showToast('Need 15 💎 Gems!');
+    state.gems -= 15; state.cash += 500; SFX.cash(); updateHUD(); saveState(); openShopModal();
+  };
+  if (canFree) {
+    document.getElementById('freeGiftBtn').onclick = () => {
+      state.tokens += 5; state.gems += 5;
+      state.lastFreeShopClaim = Date.now();
+      SFX.cash(); updateHUD(); saveState(); openShopModal();
+    };
+  }
+}
+
+function openHRModal() {
+  if (!isUnlocked('hrOffice')) return showToast('🔒 Unlock HR Office pad first!');
+  const rows = STAFF_ROSTER.map((r) => {
+    const hired = state.staff.find((s) => s.id === r.id);
+    const cost = hired ? Math.round(r.cost * (0.7 + hired.lv * 0.5)) : r.cost;
+    const pct = hired ? Math.min(100, hired.lv * 20) : 0;
+    return `
+      <div class="item-card">
+        <div style="flex:1">
+          <b>${r.name} ${hired ? `<span style="color:#ea580c">LV.${hired.lv}</span>` : ''}</b>
+          <small>${hired ? 'Speed & Capacity Upgraded' : `Hire for ₹${r.cost}`}</small>
+          <div class="stat-bg"><div class="stat-fill" style="width:${pct}%"></div></div>
+        </div>
+        <button class="g-btn ${hired ? 'g-blue' : 'g-green'}" data-hr="${r.id}">${hired ? `⬆ ₹${cost}` : `HIRE ₹${r.cost}`}</button>
+      </div>
+    `;
+  }).join('');
+  openModal('👔 HR STAFF OFFICE', rows);
+  modalBody.querySelectorAll('[data-hr]').forEach((b) => {
+    b.onclick = () => {
+      const def = STAFF_ROSTER.find((r) => r.id === b.dataset.hr);
+      const hired = state.staff.find((s) => s.id === def.id);
+      const cost = hired ? Math.round(def.cost * (0.7 + hired.lv * 0.5)) : def.cost;
+      if (state.cash < cost) return showToast('Not enough ₹ Cash!');
+      state.cash -= cost;
+      if (hired) { hired.lv++; spawnStaffEntity(hired.id, hired.lv); }
+      else { state.staff.push({ id: def.id, lv: 1 }); spawnStaffEntity(def.id, 1); }
+      SFX.unlock(); gainXP(35); openHRModal();
+    };
+  });
 }
 
 function openUpgradeModal() {
-  const cSpeed = 100 * state.playerSpeedLv;
-  const cCap = 120 * state.playerCapLv;
-  const cMach = 160 * state.machineLv;
-  const cTab = 180 * state.tableLv;
+  if (!isUnlocked('upgradeDesk')) return showToast('🔒 Unlock Upgrade Desk first!');
+  const cS = 120 * state.playerSpeedLv, cC = 140 * state.playerCapLv, cM = 180 * state.machineLv, cT = 200 * state.tableLv;
   openModal(
-    '⚡ Tapri Upgrades',
+    '⚡ UPGRADE STATION',
     `
-      <div class="card-row"><div><b>👟 Player Speed (Lv.${state.playerSpeedLv})</b><small>Faster movement across shop</small></div><button class="btn-primary" id="uSpd">₹${cSpeed}</button></div>
-      <div class="card-row"><div><b>🧤 Carry Capacity (Lv.${state.playerCapLv})</b><small>Max Stack: ${getMaxCarry()}</small></div><button class="btn-primary" id="uCap">₹${cCap}</button></div>
-      <div class="card-row"><div><b>🔥 Chai &amp; Samosa Speed (Lv.${state.machineLv})</b><small>Faster auto-cooking &amp; larger tray</small></div><button class="btn-primary" id="uMach">₹${cMach}</button></div>
-      <div class="card-row"><div><b>🪑 Table &amp; Seat Value (Lv.${state.tableLv})</b><small>+25% extra ₹ tip per serve</small></div><button class="btn-primary" id="uTab">₹${cTab}</button></div>
+      <div class="item-card"><div><b>👟 Walk Speed (Lv.${state.playerSpeedLv})</b><small>Faster shop movement</small></div><button class="g-btn g-orange" id="uSpd">₹${cS}</button></div>
+      <div class="item-card"><div><b>🧤 Carry Stack (Lv.${state.playerCapLv})</b><small>Max Stack: ${getMaxCarry()}</small></div><button class="g-btn g-orange" id="uCap">₹${cC}</button></div>
+      <div class="item-card"><div><b>🔥 Machine Speed (Lv.${state.machineLv})</b><small>Faster Chai &amp; Samosa</small></div><button class="g-btn g-orange" id="uMach">₹${cM}</button></div>
+      <div class="item-card"><div><b>🪑 Table &amp; Seats (Lv.${state.tableLv})</b><small>+25% extra ₹ tip</small></div><button class="g-btn g-orange" id="uTab">₹${cT}</button></div>
     `
   );
   const buy = (cost, fn) => {
     if (state.cash < cost) return showToast('Not enough ₹ Cash!');
     state.cash -= cost; fn(); SFX.unlock(); gainXP(30); openUpgradeModal();
   };
-  document.getElementById('uSpd').onclick = () => buy(cSpeed, () => state.playerSpeedLv++);
-  document.getElementById('uCap').onclick = () => buy(cCap, () => state.playerCapLv++);
-  document.getElementById('uMach').onclick = () => buy(cMach, () => state.machineLv++);
-  document.getElementById('uTab').onclick = () => buy(cTab, () => state.tableLv++);
+  document.getElementById('uSpd').onclick = () => buy(cS, () => state.playerSpeedLv++);
+  document.getElementById('uCap').onclick = () => buy(cC, () => state.playerCapLv++);
+  document.getElementById('uMach').onclick = () => buy(cM, () => state.machineLv++);
+  document.getElementById('uTab').onclick = () => buy(cT, () => state.tableLv++);
 }
 
 function openSkinsModal() {
+  if (!isUnlocked('upgradeDesk')) return showToast('🔒 Unlock Upgrade Desk first!');
   const cards = COUNTER_SKINS.map((sk) => {
     const owned = state.unlockedSkins.includes(sk.id);
     const active = state.counterSkin === sk.id;
     return `
       <div class="skin-card ${sk.hot ? 'hot' : ''}">
-        <div style="font-size:10px;font-weight:900;color:${sk.hot ? '#fbbf24' : '#94a3b8'}">${sk.hot ? '🔥 HOT' : 'STANDARD'}</div>
-        <div class="skin-swatch" style="background:${sk.swatch}"></div>
+        <div style="font-size:10px;font-weight:900;color:${sk.hot ? '#ea580c' : '#64748b'}">${sk.hot ? '🔥 HOT' : 'CLASSIC'}</div>
+        <div class="swatch" style="background:${sk.swatch}"></div>
         <b style="font-size:11px">${sk.name}</b>
-        <small style="font-size:10px;color:#86efac">+${Math.round(sk.speedBonus * 100)}% Speed</small>
-        <button class="${active ? 'btn-green' : 'btn-primary'}" data-skin="${sk.id}">
-          ${active ? 'Active' : (owned ? 'Equip' : `💎 ${sk.costGems}`)}
-        </button>
+        <small style="font-size:10px;color:#16a34a">+${Math.round(sk.speedBonus * 100)}% Speed</small>
+        <button class="g-btn ${active ? 'g-green' : 'g-orange'}" data-skin="${sk.id}">${active ? 'ACTIVE' : (owned ? 'EQUIP' : `💎 ${sk.costGems}`)}</button>
       </div>
     `;
   }).join('');
-  openModal('🎨 Counter & Shop Skins', `<div class="skin-grid">${cards}</div><div class="card-row"><div><b>1-Day Free Trial</b><small>Try Royal Gold (+50% Speed) free!</small></div><button class="btn-blue" id="trialSkin">▶ FREE</button></div>`);
+  openModal('🎨 COUNTER SKINS', `<div class="skin-grid">${cards}</div>`);
   modalBody.querySelectorAll('[data-skin]').forEach((b) => {
     b.onclick = () => {
       const sk = COUNTER_SKINS.find((s) => s.id === b.dataset.skin);
@@ -1089,90 +1229,37 @@ function openSkinsModal() {
         state.unlockedSkins.push(sk.id);
       }
       state.counterSkin = sk.id;
-      applyCounterSkinVisual();
-      SFX.unlock();
-      gainXP(25);
-      openSkinsModal();
-    };
-  });
-  document.getElementById('trialSkin').onclick = () => {
-    if (!state.unlockedSkins.includes('royal')) state.unlockedSkins.push('royal');
-    state.counterSkin = 'royal';
-    applyCounterSkinVisual();
-    SFX.unlock();
-    showToast('🎨 Royal Gold Skin Equipped!');
-    openSkinsModal();
-  };
-}
-
-function openHRModal() {
-  const rows = STAFF_ROSTER.map((r) => {
-    const hired = state.staff.find((s) => s.id === r.id);
-    const upCost = hired ? Math.round(r.cost * (0.7 + hired.lv * 0.5)) : r.cost;
-    const pct = hired ? Math.min(100, hired.lv * 20) : 0;
-    return `
-      <div class="card-row">
-        <div style="flex:1">
-          <b>${r.name} ${hired ? `<span style="color:#fbbf24">LV.${hired.lv}</span>` : ''}</b>
-          <small>${hired ? `Speed & Auto-Serve Active` : `Hire for ₹${r.cost}`}</small>
-          <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${pct}%"></div></div>
-        </div>
-        <button class="${hired ? 'btn-blue' : 'btn-green'}" data-hr="${r.id}">${hired ? `⬆ ₹${upCost}` : `Hire ₹${r.cost}`}</button>
-      </div>
-    `;
-  }).join('');
-  const missTxt = failedFiles.length ? `<small style="color:#fca5a5;display:block;margin-top:4px">Missing/Failed: ${failedFiles.slice(0, 6).join(', ')}</small>` : '';
-  openModal('👔 HR Staff Office', `${rows}<small style="color:#94a3b8;text-align:center;display:block">Loaded 3D GLB Models: ${loadedCount} / ${totalModels}</small>${missTxt}`);
-  modalBody.querySelectorAll('[data-hr]').forEach((b) => {
-    b.onclick = () => {
-      const def = STAFF_ROSTER.find((r) => r.id === b.dataset.hr);
-      const hired = state.staff.find((s) => s.id === def.id);
-      const cost = hired ? Math.round(def.cost * (0.7 + hired.lv * 0.5)) : def.cost;
-      if (state.cash < cost) return showToast('Not enough ₹ Cash!');
-      state.cash -= cost;
-      if (hired) {
-        hired.lv++;
-        spawnStaffEntity(hired.id, hired.lv);
-      } else {
-        state.staff.push({ id: def.id, lv: 1 });
-        spawnStaffEntity(def.id, 1);
-      }
-      SFX.unlock();
-      gainXP(35);
-      openHRModal();
+      applyCounterSkin(); SFX.unlock(); gainXP(25); openSkinsModal();
     };
   });
 }
 
 function openMapModal() {
-  const html = CITIES.map((c, idx) => {
+  const rows = CITIES.map((c, idx) => {
     const unlocked = idx === 0 || state.level >= c.reqLv;
     const active = state.cityIndex === idx;
     return `
-      <div class="city-banner" style="background:linear-gradient(135deg, ${c.accent}44, #1e293b)">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <div>
-            <b>🇮🇳 ${state.lang === 'hi' ? c.hi : c.en}</b>
-            <small style="display:block;color:#cbd5e1">${c.item} • ${unlocked ? 'Unlocked' : 'Opens at Level 20'}</small>
-          </div>
-          <button class="${active ? 'btn-green' : 'btn-primary'}" ${unlocked ? '' : 'disabled'} data-city="${idx}">
-            ${active ? 'Active' : (unlocked ? 'OPEN STORE' : '🔒 Lv.20')}
-          </button>
+      <div class="city-card" style="border-color:${c.accent}">
+        <div>
+          <b>🇮🇳 ${state.lang === 'hi' ? c.hi : c.en}</b>
+          <small>${c.item} • ${unlocked ? 'Unlocked' : 'Opens at Level 20'}</small>
         </div>
+        <button class="g-btn ${active ? 'g-green' : 'g-orange'}" ${unlocked ? '' : 'disabled'} data-city="${idx}">
+          ${active ? 'ACTIVE' : (unlocked ? 'OPEN' : '🔒 Lv.20')}
+        </button>
       </div>
     `;
   }).join('');
-  openModal('🗺️ India Franchise Map', html);
+  openModal('🗺️ INDIA FRANCHISE MAP', rows);
   modalBody.querySelectorAll('[data-city]').forEach((b) => {
     b.onclick = () => {
       state.cityIndex = Number(b.dataset.city);
-      const city = CITIES[state.cityIndex];
-      scene.background = new THREE.Color(city.bg);
-      shopFloorMat.map = makeTiledFloorTex(city.floor, 'rgba(0,0,0,0.08)');
+      const c = CITIES[state.cityIndex];
+      scene.background = new THREE.Color(c.lawn);
+      lawnMat.color.set(c.lawn);
+      shopFloorMat.map = makeCheckeredTileTex(c.floor, '#e9d7be');
       shopFloorMat.needsUpdate = true;
-      SFX.level();
-      showToast(`🇮🇳 Welcome to ${city.en}!`);
-      saveState();
+      SFX.level(); saveState(); showToast(`🇮🇳 Opened ${c.en}!`);
       modalOverlay.classList.add('hidden');
     };
   });
@@ -1180,191 +1267,152 @@ function openMapModal() {
 
 function openSettingsModal() {
   openModal(
-    '⚙️ Settings & Help',
+    '⚙️ SETTINGS',
     `
-      <div class="card-row"><div><b>🔊 Sound Effects (SFX)</b></div><button class="btn-blue" id="togSfx">${state.sfx ? 'ON' : 'OFF'}</button></div>
-      <div class="card-row"><div><b>📳 Haptic Vibration</b></div><button class="btn-blue" id="togHap">${state.haptic ? 'ON' : 'OFF'}</button></div>
-      <div class="card-row"><div><b>🚨 Emergency Escape</b><small>Teleport back to entrance if stuck</small></div><button class="btn-primary" id="btnEscape">TELEPORT</button></div>
-      <div class="card-row"><div><b>🔄 Reset Save Data</b><small>Start fresh from Level 1</small></div><button class="btn-primary" style="background:#dc2626" id="btnReset">RESET</button></div>
+      <div class="item-card"><div><b>🔊 Sound Effects</b></div><button class="g-btn g-blue" id="tSfx">${state.sfx ? 'ON' : 'OFF'}</button></div>
+      <div class="item-card"><div><b>📳 Vibration</b></div><button class="g-btn g-blue" id="tHap">${state.haptic ? 'ON' : 'OFF'}</button></div>
+      <div class="item-card"><div><b>🚨 Emergency Escape</b><small>Teleport back to entrance</small></div><button class="g-btn g-orange" id="tEsc">TELEPORT</button></div>
+      <div class="item-card"><div><b>🔄 Fresh Restart</b><small>Reset back to Step 1</small></div><button class="g-btn g-red" id="tRes">RESET</button></div>
+      <small style="display:block;text-align:center;color:#78716c">3D Models Active: ${loadedCount} / ${totalModels}</small>
     `
   );
-  document.getElementById('togSfx').onclick = () => { state.sfx = !state.sfx; saveState(); openSettingsModal(); };
-  document.getElementById('togHap').onclick = () => { state.haptic = !state.haptic; saveState(); openSettingsModal(); };
-  document.getElementById('btnEscape').onclick = () => { player.position.set(0, 0, 4.2); modalOverlay.classList.add('hidden'); showToast('Teleported to Entrance!'); };
-  document.getElementById('btnReset').onclick = () => { localStorage.removeItem('chai_ready_3d_v2'); location.reload(); };
+  document.getElementById('tSfx').onclick = () => { state.sfx = !state.sfx; saveState(); openSettingsModal(); };
+  document.getElementById('tHap').onclick = () => { state.haptic = !state.haptic; saveState(); openSettingsModal(); };
+  document.getElementById('tEsc').onclick = () => { player.position.set(0, 0, 5.5); modalOverlay.classList.add('hidden'); };
+  document.getElementById('tRes').onclick = () => { localStorage.removeItem(SAVE_KEY); location.reload(); };
 }
 
-document.getElementById('btnUpgrade').onclick = openUpgradeModal;
-document.getElementById('btnSkins').onclick = openSkinsModal;
+// Wire HUD Buttons
 document.getElementById('btnHR').onclick = openHRModal;
 document.getElementById('btnMap').onclick = openMapModal;
-document.getElementById('btnSettings').onclick = openSettingsModal;
-document.getElementById('btnAdFree').onclick = () => openOfflineReward();
+document.getElementById('btnUpgrade').onclick = openUpgradeModal;
+document.getElementById('btnSkins').onclick = openSkinsModal;
 document.getElementById('btnHome').onclick = () => modalOverlay.classList.add('hidden');
+document.getElementById('btnSettings').onclick = openSettingsModal;
+document.getElementById('btnShop').onclick = openShopModal;
+document.getElementById('btnDaily').onclick = openDailyModal;
+document.querySelectorAll('[data-shop]').forEach((b) => { b.onclick = openShopModal; });
 
 document.getElementById('btnLang').onclick = () => {
   state.lang = state.lang === 'en' ? 'hi' : 'en';
   dynamicStickers.forEach((s) => s.redraw());
-  unlockPads.forEach((p) => {
-    if (!p.done) p.badge.userData.setText(`${state.lang === 'hi' ? p.hiLabel : p.enLabel} ₹${Math.max(0, p.cost - p.paid)}`, '#0f172a', '#fde68a');
-  });
-  updateCarryUI();
-  updateHUD();
-  saveState();
+  if (activePad) activePad.mesh.userData.redraw(state.lang === 'hi' ? activePad.def.hi : activePad.def.en, Math.max(0, activePad.def.cost - state.stepPaid));
+  updateCarryUI(); updateHUD(); saveState();
 };
 
 document.getElementById('btnBoost').onclick = () => {
+  if (Date.now() < state.boostUntil) return showToast('⚡ 2x Boost already active!');
+  if (state.tokens < 2) return showToast('Need 2 ☕ Tokens!');
+  state.tokens -= 2;
   state.boostUntil = Date.now() + 45000;
-  SFX.unlock();
-  showToast('⚡ 180% Shoes & Gloves Active (45s)!');
-  updateHUD();
+  SFX.unlock(); showToast('⚡ 2x Speed & Stack Boost (45s)!'); updateHUD(); saveState();
 };
 
 document.getElementById('btnCompass').onclick = () => {
-  const m = getCurrentMission();
-  spawnBurst(m.pos, '#38bdf8', 16);
-  showToast(`🧭 ${m.txt}`);
-};
-
-document.getElementById('btnDaily').onclick = () => {
-  const reward = 150 + state.dailyDay * 75;
-  openModal('📅 7-Day Daily Reward', `<div class="card-row"><div><b>Day ${state.dailyDay} Bonus</b><small>₹${reward} + 10 💎 Gems</small></div><button class="btn-green" id="claimDay">CLAIM</button></div>`);
-  document.getElementById('claimDay').onclick = () => {
-    state.cash += reward; state.gems += 10; state.dailyDay = (state.dailyDay % 7) + 1;
-    SFX.cash(); gainXP(30); modalOverlay.classList.add('hidden');
-  };
+  const g = getGuideTarget();
+  spawnBurst(g.pos, '#38bdf8', 16);
+  showToast(`🧭 ${g.txt}`);
 };
 
 document.getElementById('btnDiary').onclick = () => {
-  openModal('📋 Tapri Diary & Quests', `
-    <div class="card-row"><div><b>Customers Served</b><small>${state.totalServed} served</small></div><b>☕</b></div>
-    <div class="card-row"><div><b>Tables Cleaned</b><small>${state.totalCleaned} cleaned</small></div><b>🧹</b></div>
-    <div class="card-row"><div><b>Parcels Packed</b><small>${state.totalParcels} boxes</small></div><b>📦</b></div>
+  openModal('📋 TAPRI DIARY', `
+    <div class="item-card"><div><b>Progress Unlocked</b><small>${state.stepIndex} / ${UNLOCK_CHAIN.length} stations</small></div><b>🏗️</b></div>
+    <div class="item-card"><div><b>Customers Served</b><small>${state.totalServed} served</small></div><b>☕</b></div>
+    <div class="item-card"><div><b>Tables Cleaned</b><small>${state.totalCleaned} cleaned</small></div><b>🧹</b></div>
+    <div class="item-card"><div><b>Parcels Packed</b><small>${state.totalParcels} boxes</small></div><b>📦</b></div>
   `);
-};
-
-document.getElementById('btnShop').onclick = () => {
-  openModal('🏪 Tapri Shop', `
-    <div class="card-row"><div><b>Starter Cash Bundle</b><small>Exchange 15 💎 → ₹500</small></div><button class="btn-primary" id="buyCash">15 💎</button></div>
-    <div class="card-row"><div><b>Tapri Token Pack</b><small>Free Reward Bonus (+5 ☕)</small></div><button class="btn-blue" id="freeTok">▶ FREE</button></div>
-  `);
-  document.getElementById('buyCash').onclick = () => {
-    if (state.gems < 15) return showToast('Need 15 💎!');
-    state.gems -= 15; state.cash += 500; SFX.cash(); updateHUD(); modalOverlay.classList.add('hidden');
-  };
-  document.getElementById('freeTok').onclick = () => {
-    state.tokens += 5; state.gems += 5; SFX.cash(); updateHUD(); modalOverlay.classList.add('hidden');
-  };
 };
 
 document.getElementById('btnDeliveryEvent').onclick = () => {
-  openModal('🛵 Delivery Road Event', `<div class="card-row"><div><b>Pack &amp; Deliver Parcels</b><small>Progress: ${state.totalParcels} / 5</small></div><button class="btn-green" id="evClaim" ${state.totalParcels >= 5 ? '' : 'disabled'}>Claim ₹600</button></div>`);
-  document.getElementById('evClaim').onclick = () => {
-    state.cash += 600; state.gems += 15; state.totalParcels = 0; SFX.level(); modalOverlay.classList.add('hidden');
-  };
+  openModal('🛵 DELIVERY ROAD EVENT', `
+    <div class="item-card">
+      <div><b>Pack &amp; Deliver 5 Parcels</b><small>Progress: ${state.totalParcels} / 5</small></div>
+      <button class="g-btn g-green" id="evClaim" ${state.totalParcels >= 5 ? '' : 'disabled'}>₹600</button>
+    </div>
+  `);
+  if (state.totalParcels >= 5) {
+    document.getElementById('evClaim').onclick = () => {
+      state.cash += 600; state.gems += 15; state.totalParcels = 0; SFX.level(); saveState(); modalOverlay.classList.add('hidden');
+    };
+  }
 };
 
-document.querySelectorAll('.plus-btn').forEach((b) => {
-  b.onclick = () => document.getElementById('btnShop').click();
-});
-
 // =========================================================
-// 16. MAIN SIMULATION LOOP
+// 16. MAIN GAMEPLAY SIMULATION LOOP
 // =========================================================
-let cookTimer = 0;
-let spawnTimer = 0;
-let bonusTimer = 0;
-let payTick = 0;
+let cookTimer = 0, spawnTimer = 0, bonusTimer = 0, payTick = 0;
 
-function updateCooking(dt) {
+function updateSimulation(dt) {
   const skinBonus = (COUNTER_SKINS.find((s) => s.id === state.counterSkin)?.speedBonus) || 0;
-  const interval = Math.max(0.75, 2.3 - state.machineLv * 0.22 - skinBonus * 0.6);
+  const interval = Math.max(0.8, 2.2 - state.machineLv * 0.2 - skinBonus * 0.5);
   const maxTray = 5 + state.machineLv * 2;
-  cookTimer += dt;
 
+  cookTimer += dt;
   if (cookTimer >= interval) {
     cookTimer = 0;
-    if (chaiStock.length < maxTray) {
-      const m = spawnModel('kulhad_chai', new THREE.Vector3(-4.5, 1.08 + (chaiStock.length % 4) * 0.34, -6.5 + Math.floor(chaiStock.length / 4) * 0.55), 0, 0.9);
-      scene.add(m);
-      chaiStock.push(m);
+    if (isUnlocked('chaiStation') && chaiStock.length < maxTray) {
+      const m = spawnModel('kulhad_chai', new THREE.Vector3(-4.5, 1.08 + (chaiStock.length % 4) * 0.34, -6.1 + Math.floor(chaiStock.length / 4) * 0.5), 0, 0.9);
+      scene.add(m); chaiStock.push(m);
     }
     if (chaiBadge) chaiBadge.userData.setText(chaiStock.length >= maxTray ? 'MAX' : `CHAI ${chaiStock.length}/${maxTray}`, chaiStock.length >= maxTray ? '#dc2626' : '#7c2d12', '#fde68a');
 
-    if (state.unlockedPads.samosa && samosaStock.length < maxTray) {
-      const m = spawnModel('samosa_plate', new THREE.Vector3(-4.5, 1.08 + (samosaStock.length % 4) * 0.3, -3.5 + Math.floor(samosaStock.length / 4) * 0.55), 0, 0.9);
-      scene.add(m);
-      samosaStock.push(m);
+    if (isUnlocked('samosa') && samosaStock.length < maxTray) {
+      const m = spawnModel('samosa_plate', new THREE.Vector3(-4.5, 1.08 + (samosaStock.length % 4) * 0.30, -2.7 + Math.floor(samosaStock.length / 4) * 0.5), 0, 0.9);
+      scene.add(m); samosaStock.push(m);
     }
     if (samosaBadge) samosaBadge.userData.setText(samosaStock.length >= maxTray ? 'MAX' : `SAMOSA ${samosaStock.length}/${maxTray}`, samosaStock.length >= maxTray ? '#dc2626' : '#9a3412', '#fde68a');
 
-    if (state.unlockedPads.deliveryZone && deliveryStock.length < 6) {
-      const m = spawnModel('delivery_box', new THREE.Vector3(6.2, 0.2 + deliveryStock.length * 0.42, 2.0), 0, 0.95);
-      scene.add(m);
-      deliveryStock.push(m);
+    if (isUnlocked('deliveryZone') && deliveryStock.length < 6) {
+      const m = spawnModel('delivery_box', new THREE.Vector3(6.2, 0.2 + deliveryStock.length * 0.42, 2.2), 0, 0.95);
+      scene.add(m); deliveryStock.push(m);
     }
     if (deliveryBadge) deliveryBadge.userData.setText(`DELIVERY ${deliveryStock.length}/6`, '#1d4ed8', '#fde68a');
   }
-}
 
-function updatePlayerInteractions(dt) {
-  const px = player.position.x;
-  const pz = player.position.z;
+  // Player Interactions
+  const px = player.position.x, pz = player.position.z;
 
-  if (Math.hypot(px - (-4.5), pz - (-6.2)) < 2.0 && chaiStock.length > 0 && playerCarry.length < getMaxCarry()) {
-    scene.remove(chaiStock.pop());
-    pushToPlayerStack('chai');
+  if (isUnlocked('chaiStation') && Math.hypot(px - (-4.5), pz - (-5.8)) < 2.0 && chaiStock.length > 0 && playerCarry.length < getMaxCarry()) {
+    scene.remove(chaiStock.pop()); pushCarry('chai');
+  }
+  if (isUnlocked('samosa') && Math.hypot(px - (-4.5), pz - (-2.4)) < 2.0 && samosaStock.length > 0 && playerCarry.length < getMaxCarry()) {
+    scene.remove(samosaStock.pop()); pushCarry('samosa');
   }
 
-  if (state.unlockedPads.samosa && Math.hypot(px - (-4.5), pz - (-3.2)) < 2.0 && samosaStock.length > 0 && playerCarry.length < getMaxCarry()) {
-    scene.remove(samosaStock.pop());
-    pushToPlayerStack('samosa');
-  }
-
-  if (state.unlockedPads.packaging && Math.hypot(px - 4.2, pz - (-1.5)) < 2.1) {
+  if (isUnlocked('packaging') && Math.hypot(px - 4.2, pz - (-1.2)) < 2.1) {
     if (parcelStock.length < 6 && playerCarry.some((i) => i.type === 'chai' || i.type === 'samosa')) {
-      const used = popFromPlayerStack('chai') || popFromPlayerStack('samosa');
-      if (used) {
-        const pm = spawnModel('parcel_box', new THREE.Vector3(4.2, 1.15 + parcelStock.length * 0.4, -0.6), 0, 0.95);
-        scene.add(pm);
-        parcelStock.push(pm);
-        state.totalParcels++;
-        SFX.serve();
-        gainXP(12);
+      if (popCarry('chai') || popCarry('samosa')) {
+        const pm = spawnModel('parcel_box', new THREE.Vector3(4.2, 1.15 + parcelStock.length * 0.4, -0.3), 0, 0.95);
+        scene.add(pm); parcelStock.push(pm);
+        state.totalParcels++; SFX.serve(); gainXP(12);
         if (parcelBadge) parcelBadge.userData.setText(`PARCEL ${parcelStock.length}/6`, '#991b1b', '#fde68a');
       }
     } else if (parcelStock.length > 0 && playerCarry.length < getMaxCarry() && !playerCarry.some((i) => i.type === 'chai' || i.type === 'samosa')) {
-      scene.remove(parcelStock.pop());
-      pushToPlayerStack('parcel');
+      scene.remove(parcelStock.pop()); pushCarry('parcel');
       if (parcelBadge) parcelBadge.userData.setText(`PARCEL ${parcelStock.length}/6`, '#991b1b', '#fde68a');
     }
   }
 
-  if (state.unlockedPads.deliveryZone && Math.hypot(px - 6.2, pz - 2.0) < 2.1 && deliveryStock.length > 0 && playerCarry.length < getMaxCarry()) {
-    scene.remove(deliveryStock.pop());
-    pushToPlayerStack('delivery');
+  if (isUnlocked('deliveryZone') && Math.hypot(px - 6.2, pz - 2.2) < 2.1 && deliveryStock.length > 0 && playerCarry.length < getMaxCarry()) {
+    scene.remove(deliveryStock.pop()); pushCarry('delivery');
   }
-  if (state.unlockedPads.deliveryZone && Math.hypot(px - 4.2, pz - 2.2) < 2.2 && playerCarry.some((i) => i.type === 'delivery')) {
-    popFromPlayerStack('delivery');
+  if (isUnlocked('deliveryZone') && Math.hypot(px - 4.2, pz - 2.2) < 2.2 && playerCarry.some((i) => i.type === 'delivery')) {
+    popCarry('delivery');
     const pay = 95 + state.level * 12;
-    addCashDrop(new THREE.Vector3(3.2, 0, 2.8), pay);
-    state.totalParcels++;
-    SFX.serve();
-    gainXP(25);
+    addCashDrop(new THREE.Vector3(3.1, 0, 2.8), pay);
+    state.totalParcels++; SFX.serve(); gainXP(25);
     showToast(`🛵 Online Order Dispatched! +₹${pay}`);
   }
 
-  if (state.unlockedPads.driveThru && Math.hypot(px - 5.6, pz - 7.6) < 2.6) {
-    const waitingCar = driveThruCars.find((c) => c.stage === 'waiting');
-    if (waitingCar && playerCarry.some((i) => i.type === 'parcel' || i.type === 'chai' || i.type === 'samosa')) {
-      popFromPlayerStack('parcel') || popFromPlayerStack('chai') || popFromPlayerStack('samosa');
-      waitingCar.stage = 'driveOut';
-      waitingCar.badge.userData.setText('😍 THANKS!', '#16a34a', '#ffffff');
-      const earn = Math.round((80 + state.tableLv * 20) * (1 + state.level * 0.06));
-      addCashDrop(new THREE.Vector3(4.2, 0, 6.6), earn);
-      state.totalServed++;
-      SFX.serve();
-      gainXP(28);
+  if (isUnlocked('driveThru') && Math.hypot(px - 5.6, pz - 7.6) < 2.6) {
+    const car = driveThruCars.find((c) => c.stage === 'waiting');
+    if (car && playerCarry.some((i) => i.type === 'parcel' || i.type === 'chai' || i.type === 'samosa')) {
+      popCarry('parcel') || popCarry('chai') || popCarry('samosa');
+      car.stage = 'driveOut';
+      car.badge.userData.setText('😍 THANKS!', '#16a34a', '#ffffff');
+      addCashDrop(new THREE.Vector3(4.2, 0, 6.6), 85 + state.tableLv * 20);
+      state.totalServed++; SFX.serve(); gainXP(28);
+      if (!activePad) refreshActivePad();
     }
   }
 
@@ -1372,23 +1420,19 @@ function updatePlayerInteractions(dt) {
     if (t.dirty && Math.hypot(px - t.pos.x, pz - t.pos.z) < 2.0 && playerCarry.length < getMaxCarry()) {
       t.dirty = false;
       if (t.dirtyMesh) { scene.remove(t.dirtyMesh); t.dirtyMesh = null; }
-      pushToPlayerStack('dirty');
-      state.totalCleaned++;
+      pushCarry('dirty'); state.totalCleaned++;
     }
   });
-  if (Math.hypot(px - (-8.4), pz - (-2.5)) < 2.1 && playerCarry.some((i) => i.type === 'dirty')) {
-    while (popFromPlayerStack('dirty')) { SFX.trash(); gainXP(10); }
+  if (isUnlocked('trashBin') && Math.hypot(px - (-8.2), pz - (-2.0)) < 2.1 && playerCarry.some((i) => i.type === 'dirty')) {
+    while (popCarry('dirty')) { SFX.trash(); gainXP(10); }
   }
 
   for (let i = cashPiles.length - 1; i >= 0; i--) {
     const cp = cashPiles[i];
-    if (Math.hypot(px - cp.pos.x, pz - cp.pos.z) < 1.85) {
+    if (Math.hypot(px - cp.pos.x, pz - cp.pos.z) < 1.8) {
       state.cash += cp.amount;
-      scene.remove(cp.mesh);
-      cashPiles.splice(i, 1);
-      SFX.cash();
-      buzz(12);
-      gainXP(10);
+      scene.remove(cp.mesh); cashPiles.splice(i, 1);
+      SFX.cash(); buzz(12); gainXP(8);
     }
   }
 
@@ -1397,126 +1441,111 @@ function updatePlayerInteractions(dt) {
     if (Math.hypot(px - fb.pos.x, pz - fb.pos.z) < 1.9) {
       state.cash += fb.reward;
       spawnBurst(fb.pos, '#22c55e', 16);
-      scene.remove(fb.mesh);
-      floorBonuses.splice(i, 1);
-      SFX.level();
-      showToast(`💰 Bonus Found: +₹${fb.reward}!`);
-      gainXP(25);
+      scene.remove(fb.mesh); floorBonuses.splice(i, 1);
+      SFX.level(); showToast(`💰 Bonus Found: +₹${fb.reward}!`); gainXP(20);
     }
   }
 
+  // Active Pad Payment Drain (Strictly 1 active pad at a time!)
   payTick += dt;
-  unlockPads.forEach((pad) => {
-    if (pad.done) return;
-    if (Math.hypot(px - pad.pos.x, pz - pad.pos.z) < 1.55 && state.cash > 0 && payTick > 0.06) {
-      payTick = 0;
-      const step = Math.min(state.cash, pad.cost - pad.paid, Math.max(10, Math.ceil(pad.cost / 18)));
-      state.cash -= step;
-      pad.paid += step;
-      state.padPaid[pad.id] = pad.paid;
-      SFX.pay();
-      pad.badge.userData.setText(`${state.lang === 'hi' ? pad.hiLabel : pad.enLabel} ₹${Math.max(0, pad.cost - pad.paid)}`, '#0f172a', '#fde68a');
-      updateHUD();
+  if (activePad && Math.hypot(px - activePad.pos.x, pz - activePad.pos.z) < 1.55 && state.cash > 0 && payTick > 0.055) {
+    payTick = 0;
+    const def = activePad.def;
+    const step = Math.min(state.cash, def.cost - state.stepPaid, Math.max(10, Math.ceil(def.cost / 16)));
+    state.cash -= step;
+    state.stepPaid += step;
+    SFX.pay();
+    activePad.mesh.userData.redraw(state.lang === 'hi' ? def.hi : def.en, Math.max(0, def.cost - state.stepPaid));
+    updateHUD();
 
-      if (pad.paid >= pad.cost) {
-        pad.done = true;
-        state.unlockedPads[pad.id] = true;
-        scene.remove(pad.group);
-        pad.onUnlock(true);
-        SFX.unlock();
-        buzz(30);
-        spawnBurst(pad.pos, '#fbbf24', 18);
-        gainXP(45);
-        saveState();
-      }
+    if (state.stepPaid >= def.cost) {
+      const doneId = def.id;
+      const donePos = activePad.pos.clone();
+      state.stepIndex += 1;
+      state.stepPaid = 0;
+      buildStepObject(doneId, true);
+      SFX.unlock(); buzz(28);
+      spawnBurst(donePos, '#facc15', 18);
+      gainXP(40);
+      refreshActivePad();
+      saveState();
     }
-  });
-}
+  }
 
-function updateCustomersAndVehicles(dt) {
+  // Customer & Bonus Spawners
   spawnTimer += dt;
-  if (spawnTimer > 3.6) {
+  if (spawnTimer > 3.4) {
     spawnTimer = 0;
     spawnCustomer();
-    if (state.unlockedPads.driveThru && driveThruCars.length < 2) spawnDriveThruVehicle();
+    if (isUnlocked('driveThru') && driveThruCars.length < 2) spawnDriveThruVehicle();
   }
-
   bonusTimer += dt;
-  if (bonusTimer > 28) {
+  if (bonusTimer > 34 && state.stepIndex >= 3 && floorBonuses.length < 1) {
     bonusTimer = 0;
-    spawnFloorBonus();
+    const pos = new THREE.Vector3(-4 + Math.random() * 7, 0, 2 + Math.random() * 3.5);
+    const reward = 150 + state.level * 20;
+    const m = spawnModel('money_sack', pos, 0.3, 1.0);
+    const b = createEmoteSprite(`₹${reward}`, '#15803d', '#ffffff', 1.15);
+    b.position.set(0, 1.3, 0); m.add(b);
+    scene.add(m); popIn(m);
+    floorBonuses.push({ mesh: m, pos, reward });
   }
 
+  // Update Customers
   for (let i = customers.length - 1; i >= 0; i--) {
     const c = customers[i];
     const moveTo = (tx, tz, spd = 2.9) => {
-      const dx = tx - c.mesh.position.x;
-      const dz = tz - c.mesh.position.z;
-      const d = Math.hypot(dx, dz);
+      const dx = tx - c.mesh.position.x, dz = tz - c.mesh.position.z, d = Math.hypot(dx, dz);
       if (d > 0.14) {
         c.mesh.position.x += (dx / d) * Math.min(d, spd * dt);
         c.mesh.position.z += (dz / d) * Math.min(d, spd * dt);
         c.mesh.rotation.y = Math.atan2(dx, dz);
+        animateWalk(c.mesh, true, dt);
         return false;
       }
+      animateWalk(c.mesh, false, dt);
       return true;
     };
 
     if (c.state === 'toCounter') {
-      if (moveTo(-0.6, -3.5 + i * 0.9)) c.state = 'waitCounter';
+      if (moveTo(-0.6, -3.5 + i * 0.95)) c.state = 'waitCounter';
     } else if (c.state === 'waitCounter') {
       c.patience -= dt;
-      if (c.patience < 10 && c.patience > 4) c.badge.userData.setText('⏳', '#d97706', '#ffffff');
-      if (c.patience <= 0) {
-        c.badge.userData.setText('😡', '#dc2626', '#ffffff');
-        c.state = 'leaving';
-        continue;
-      }
+      if (c.patience < 10 && c.patience > 4) c.badge.userData.setText('⏳', '#f59e0b', '#ffffff');
+      if (c.patience <= 0) { c.badge.userData.setText('😡', '#dc2626', '#ffffff'); c.state = 'leaving'; continue; }
 
-      const playerAtCounter = Math.hypot(player.position.x - (-0.6), player.position.z - (-4.8)) < 2.6;
-      if (playerAtCounter && playerCarry.some((it) => it.type === c.want)) {
-        popFromPlayerStack(c.want);
+      if (Math.hypot(px - (-0.6), pz - (-4.8)) < 2.6 && playerCarry.some((it) => it.type === c.want)) {
+        popCarry(c.want);
         const mult = (c.isLive ? 2 : 1) * (1 + (state.tableLv - 1) * 0.25);
-        const pay = Math.round((c.want === 'chai' ? 35 : 55) * mult);
-        addCashDrop(new THREE.Vector3(0.9, 0, -5.2), pay);
+        addCashDrop(new THREE.Vector3(0.9, 0, -5.2), Math.round((c.want === 'chai' ? 40 : 60) * mult));
         state.totalServed++;
-        SFX.serve();
-        gainXP(c.isLive ? 35 : 18);
+        SFX.serve(); gainXP(c.isLive ? 35 : 20);
         c.badge.userData.setText(c.isLive ? '😍 2x LIVE!' : '😍', '#16a34a', '#ffffff');
+        if (!activePad) refreshActivePad();
 
-        const freeTable = diningTables.find((t) => !t.occupant && !t.dirty);
-        if (freeTable) {
-          freeTable.occupant = c;
-          c.table = freeTable;
-          c.state = 'toTable';
-        } else {
-          c.state = 'leaving';
-        }
+        const freeT = diningTables.find((t) => !t.occupant && !t.dirty);
+        if (freeT) { freeT.occupant = c; c.table = freeT; c.state = 'toTable'; }
+        else c.state = 'leaving';
       }
     } else if (c.state === 'toTable') {
-      const seat = c.table.seats[0];
-      if (moveTo(seat.x, seat.z)) { c.state = 'eating'; c.eatTimer = 4.2; }
+      if (moveTo(c.table.seat.x, c.table.seat.z)) { c.state = 'eating'; c.eatTimer = 4.2; }
     } else if (c.state === 'eating') {
       c.eatTimer -= dt;
       if (c.eatTimer <= 0) {
-        if (c.isSleeper) {
-          c.state = 'sleeping';
-          c.badge.userData.setText('Zzz 😴', '#4f46e5', '#ffffff');
-        } else {
-          finishTableMeal(c);
-        }
+        if (c.isSleeper) { c.state = 'sleeping'; c.badge.userData.setText('Zzz 😴', '#4f46e5', '#ffffff'); }
+        else finishMeal(c);
       }
     } else if (c.state === 'sleeping') {
-      if (Math.hypot(player.position.x - c.mesh.position.x, player.position.z - c.mesh.position.z) < 2.2) {
+      if (Math.hypot(px - c.mesh.position.x, pz - c.mesh.position.z) < 2.2) {
         c.badge.userData.setText('😅 AWAKE!', '#16a34a', '#ffffff');
-        finishTableMeal(c);
-        gainXP(15);
+        finishMeal(c); gainXP(15);
       }
     } else if (c.state === 'leaving') {
       if (moveTo(0, 9.8, 3.4)) { scene.remove(c.mesh); customers.splice(i, 1); }
     }
   }
 
+  // Update Drive-Thru Cars
   for (let i = driveThruCars.length - 1; i >= 0; i--) {
     const car = driveThruCars[i];
     if (car.stage === 'driveIn') {
@@ -1527,141 +1556,127 @@ function updateCustomersAndVehicles(dt) {
       if (car.mesh.position.x > 16) { scene.remove(car.mesh); driveThruCars.splice(i, 1); }
     }
   }
-}
 
-function finishTableMeal(c) {
-  if (c.table) {
-    const tip = Math.round(25 * state.tableLv);
-    addCashDrop(c.table.pos.clone().add(new THREE.Vector3(0, 0.85, 0)), tip);
-    c.table.dirty = true;
-    const dm = spawnModel('samosa_plate', c.table.pos.clone().add(new THREE.Vector3(0, 0.92, 0)), 0, 0.72);
-    tintModel(dm, '#64748b');
-    scene.add(dm);
-    c.table.dirtyMesh = dm;
-    c.table.occupant = null;
-    c.table = null;
-  }
-  c.state = 'leaving';
-}
-
-function updateStaffAI(dt) {
+  // Update Staff AI
   staffEntities.forEach((s) => {
     const spd = 2.8 + s.lv * 0.45;
     s.timer += dt;
-
-    if (s.timer > Math.max(1.8, 4.5 - s.lv * 0.45)) {
+    if (s.timer > Math.max(1.8, 4.4 - s.lv * 0.45)) {
       s.timer = 0;
       if (cashPiles.length > 0) {
-        const cp = cashPiles.pop();
-        state.cash += cp.amount;
-        scene.remove(cp.mesh);
-        updateHUD();
+        const cp = cashPiles.pop(); state.cash += cp.amount; scene.remove(cp.mesh); updateHUD();
       } else if (s.role === 'cleaner') {
-        const dirtyT = diningTables.find((t) => t.dirty);
-        if (dirtyT) {
-          dirtyT.dirty = false;
-          if (dirtyT.dirtyMesh) { scene.remove(dirtyT.dirtyMesh); dirtyT.dirtyMesh = null; }
-          state.totalCleaned++;
-        }
+        const dtb = diningTables.find((t) => t.dirty);
+        if (dtb) { dtb.dirty = false; if (dtb.dirtyMesh) { scene.remove(dtb.dirtyMesh); dtb.dirtyMesh = null; } state.totalCleaned++; }
       } else {
-        const waiting = customers.find((c) => c.state === 'waitCounter');
-        const stockArr = waiting && waiting.want === 'samosa' ? samosaStock : chaiStock;
-        if (waiting && stockArr.length > 0) {
-          scene.remove(stockArr.pop());
-          state.cash += waiting.want === 'chai' ? 35 : 55;
-          state.totalServed++;
-          gainXP(14);
-          waiting.badge.userData.setText('😍', '#16a34a', '#ffffff');
-          waiting.state = 'leaving';
+        const w = customers.find((c) => c.state === 'waitCounter');
+        const arr = w && w.want === 'samosa' ? samosaStock : chaiStock;
+        if (w && arr.length > 0) {
+          scene.remove(arr.pop());
+          state.cash += w.want === 'chai' ? 40 : 60;
+          state.totalServed++; gainXP(14);
+          w.badge.userData.setText('😍', '#16a34a', '#ffffff');
+          w.state = 'leaving';
+          if (!activePad) refreshActivePad();
         }
       }
       s.target.set(-4 + Math.random() * 8, 0, -5 + Math.random() * 7);
     }
-
-    const dx = s.target.x - s.mesh.position.x;
-    const dz = s.target.z - s.mesh.position.z;
-    const d = Math.hypot(dx, dz);
+    const dx = s.target.x - s.mesh.position.x, dz = s.target.z - s.mesh.position.z, d = Math.hypot(dx, dz);
     if (d > 0.15) {
       s.mesh.position.x += (dx / d) * Math.min(d, spd * dt);
       s.mesh.position.z += (dz / d) * Math.min(d, spd * dt);
       s.mesh.rotation.y = Math.atan2(dx, dz);
-    }
+      animateWalk(s.mesh, true, dt);
+    } else animateWalk(s.mesh, false, dt);
   });
 }
 
+function finishMeal(c) {
+  if (c.table) {
+    addCashDrop(c.table.pos.clone().add(new THREE.Vector3(0, 0.85, 0)), 25 * state.tableLv);
+    if (isUnlocked('trashBin')) {
+      c.table.dirty = true;
+      const dm = spawnModel('samosa_plate', c.table.pos.clone().add(new THREE.Vector3(0, 0.90, 0)), 0, 0.7);
+      tintObj(dm, '#64748b'); scene.add(dm); c.table.dirtyMesh = dm;
+    }
+    c.table.occupant = null; c.table = null;
+  }
+  c.state = 'leaving';
+}
+
 // =========================================================
-// 17. INSTANT BOOT & RENDER LOOP
+// 17. RENDER & ANIMATION LOOP
 // =========================================================
 const clock = new THREE.Clock();
-const camTarget = new THREE.Vector3();
+const camTarget = new THREE.Vector3(0, 0, 6);
 
 function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.05);
 
-  let ix = joy.dx;
-  let iy = joy.dy;
+  let ix = joy.dx, iy = joy.dy;
   if (keys['w'] || keys['arrowup']) iy -= 1;
   if (keys['s'] || keys['arrowdown']) iy += 1;
   if (keys['a'] || keys['arrowleft']) ix -= 1;
   if (keys['d'] || keys['arrowright']) ix += 1;
 
   const mag = Math.hypot(ix, iy);
-  if (mag > 0.05) {
-    const nx = ix / Math.max(1, mag);
-    const ny = iy / Math.max(1, mag);
-    const wx = (nx + ny) * 0.7071;
-    const wz = (ny - nx) * 0.7071;
-    const boostMul = Date.now() < state.boostUntil ? 1.8 : 1.0;
-    const speed = (5.4 + (state.playerSpeedLv - 1) * 0.55) * boostMul;
+  const isMoving = mag > 0.05;
+  if (isMoving) {
+    const nx = ix / Math.max(1, mag), ny = iy / Math.max(1, mag);
+    const wx = (nx + ny) * 0.7071, wz = (ny - nx) * 0.7071;
+    const speed = (5.4 + (state.playerSpeedLv - 1) * 0.55) * (Date.now() < state.boostUntil ? 1.8 : 1.0);
     player.position.x = THREE.MathUtils.clamp(player.position.x + wx * speed * dt, -9.2, 9.2);
-    player.position.z = THREE.MathUtils.clamp(player.position.z + wz * speed * dt, -8.2, 8.8);
+    player.position.z = THREE.MathUtils.clamp(player.position.z + wz * speed * dt, -8.2, 9.4);
     player.rotation.y = Math.atan2(wx, wz);
   }
+  animateWalk(player, isMoving, dt);
+
+  // Rotate 3D Guide Arrow toward current step!
+  const target = getGuideTarget().pos;
+  guideArrowGroup.position.set(player.position.x, 0.02, player.position.z);
+  const adx = target.x - player.position.x, adz = target.z - player.position.z;
+  guideArrowGroup.visible = Math.hypot(adx, adz) > 1.8;
+  guideArrowGroup.rotation.y = Math.atan2(adx, adz);
 
   camTarget.lerp(new THREE.Vector3(player.position.x, 0, player.position.z), 6 * dt);
   camera.position.set(camTarget.x + 15, 16, camTarget.z + 15);
   camera.lookAt(camTarget);
 
-  updateCooking(dt);
-  updatePlayerInteractions(dt);
-  updateCustomersAndVehicles(dt);
-  updateStaffAI(dt);
+  updateSimulation(dt);
 
   for (let i = popAnims.length - 1; i >= 0; i--) {
-    const obj = popAnims[i];
-    obj.userData.popAnim += dt * 3.8;
-    const t = Math.min(1, obj.userData.popAnim);
+    const o = popAnims[i];
+    o.userData.popT += dt * 4.0;
+    const t = Math.min(1, o.userData.popT);
     const s = t < 0.7 ? (t / 0.7) * 1.15 : 1.15 - ((t - 0.7) / 0.3) * 0.15;
-    obj.scale.setScalar(Math.max(0.01, s));
-    if (t >= 1) { obj.scale.setScalar(1); popAnims.splice(i, 1); }
+    o.scale.setScalar(Math.max(0.01, s));
+    if (t >= 1) { o.scale.setScalar(1); popAnims.splice(i, 1); }
   }
 
   for (let i = vfxList.length - 1; i >= 0; i--) {
     const v = vfxList[i];
-    v.life -= dt;
-    v.vel.y -= 11 * dt;
+    v.life -= dt; v.vel.y -= 11 * dt;
     v.mesh.position.addScaledVector(v.vel, dt);
-    v.mesh.rotation.x += 6 * dt;
-    v.mesh.rotation.y += 6 * dt;
+    v.mesh.rotation.x += 6 * dt; v.mesh.rotation.y += 6 * dt;
     if (v.life <= 0) { scene.remove(v.mesh); vfxList.splice(i, 1); }
   }
 
   renderer.render(scene, camera);
 }
 
-// Launch immediately (no blocking on 27 GLBs!)
-buildWorld();
+// Instant Boot
+initWorld();
 updateHUD();
 if (loadBarEl) loadBarEl.style.width = '100%';
-setTimeout(() => {
-  const ov = document.getElementById('loadingOverlay');
-  if (ov) ov.classList.add('fade-out');
-}, 250);
+setTimeout(() => { document.getElementById('loadingOverlay')?.classList.add('fade-out'); }, 220);
 
+// Genuine Offline Reward (only if returning after >= 60s away and already playing)
 const awaySec = Math.floor((Date.now() - state.lastSave) / 1000);
-if (awaySec > 25 && state.totalServed > 0) openOfflineReward();
+if (awaySec >= 60 && state.stepIndex >= 2) openOfflineReward(awaySec);
+
 setInterval(updateHUD, 1000);
 setInterval(saveState, 8000);
 animate();
-streamModelsSequentially();
+streamModels();
