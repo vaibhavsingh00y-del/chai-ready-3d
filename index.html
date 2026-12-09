@@ -8,8 +8,8 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
       }
     }
   </script>
@@ -22,7 +22,7 @@
     <div class="load-card">
       <div class="load-logo">☕ CHAI READY 3D</div>
       <div class="load-track"><div id="loadingBar"></div></div>
-      <div id="loadingText">Loading 3D Tapri Assets... 0%</div>
+      <div id="loadingText">Starting 3D Engine...</div>
     </div>
   </div>
 
@@ -33,7 +33,6 @@
 
   <!-- Main HUD -->
   <div id="hud">
-    <!-- Top Bar: Level + 4 Currencies -->
     <div class="top-row">
       <div class="level-pill" id="levelPill">
         <div class="star-badge" id="levelBadge">★ 1</div>
@@ -51,7 +50,6 @@
       </div>
     </div>
 
-    <!-- Top Center Guided Mission Pill -->
     <div class="mission-row">
       <div id="missionBanner">
         <span class="mission-dot"></span>
@@ -60,7 +58,6 @@
       <div id="carryBadge" class="hidden">Stack: 0 / 4</div>
     </div>
 
-    <!-- Side Action Columns -->
     <div class="side-rails">
       <div class="side-col left">
         <button class="icon-btn" id="btnSettings" title="Settings">☰<span>Menu</span></button>
@@ -78,10 +75,8 @@
       </div>
     </div>
 
-    <!-- Floating Toast -->
     <div id="toastBox" class="hidden"></div>
 
-    <!-- Bottom Navigation Dock -->
     <div class="bottom-dock">
       <button class="dock-btn" id="btnHR">👔<span>HR</span></button>
       <button class="dock-btn" id="btnMap">🗺️<span>Map</span></button>
@@ -91,7 +86,6 @@
     </div>
   </div>
 
-  <!-- Universal Modal Overlay -->
   <div id="modalOverlay" class="hidden">
     <div id="modalCard">
       <div class="modal-head">
@@ -102,6 +96,29 @@
     </div>
   </div>
 
-  <script type="module" src="game.js"></script>
+  <!-- Error Catcher & Watchdog for Mobile Debugging -->
+  <script>
+    window.__GAME_BOOTED = false;
+    function showBootErr(msg) {
+      var el = document.getElementById('loadingText');
+      if (el) {
+        el.style.color = '#fca5a5';
+        el.textContent = 'Error: ' + msg;
+      }
+    }
+    window.addEventListener('error', function(e) {
+      if (!window.__GAME_BOOTED) showBootErr(e.message || 'Script failed');
+    });
+    window.addEventListener('unhandledrejection', function(e) {
+      if (!window.__GAME_BOOTED) showBootErr((e.reason && e.reason.message) || String(e.reason));
+    });
+    setTimeout(function() {
+      if (!window.__GAME_BOOTED) {
+        showBootErr('game.js load nahi hua! Repo mein file ka naam exact "game.js" (small letters) check karo aur page refresh karo.');
+      }
+    }, 8000);
+  </script>
+
+  <script type="module" src="./game.js"></script>
 </body>
 </html>
