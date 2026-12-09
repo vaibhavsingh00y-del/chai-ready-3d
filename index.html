@@ -17,108 +17,133 @@
 <body>
   <canvas id="gameCanvas"></canvas>
 
-  <!-- Loading Screen -->
+  <!-- Splash Loader -->
   <div id="loadingOverlay">
     <div class="load-card">
-      <div class="load-logo">☕ CHAI READY 3D</div>
+      <div class="load-badge">☕ CHAI READY 3D</div>
       <div class="load-track"><div id="loadingBar"></div></div>
-      <div id="loadingText">Starting 3D Engine...</div>
+      <div id="loadingText">Starting Tapri Engine...</div>
     </div>
   </div>
 
-  <!-- Floating Virtual Joystick -->
-  <div id="joyZone" class="hidden">
-    <div id="joyKnob"></div>
-  </div>
+  <!-- Floating Joystick -->
+  <div id="joyZone" class="hidden"><div id="joyKnob"></div></div>
 
-  <!-- Main HUD -->
+  <!-- Main Casual Game HUD -->
   <div id="hud">
     <div class="top-row">
-      <div class="level-pill" id="levelPill">
-        <div class="star-badge" id="levelBadge">★ 1</div>
-        <div class="xp-wrap">
-          <div class="xp-track"><div id="xpFill"></div></div>
-          <div class="xp-label" id="levelCapText">Lv. 1 / 20</div>
+      <!-- Golden Star Level + XP Bar -->
+      <div class="level-wrap">
+        <div class="star-icon" id="levelBadge">1</div>
+        <div class="xp-bar-shell">
+          <div id="xpFill"></div>
+          <span id="xpText">0 / 90</span>
         </div>
       </div>
 
-      <div class="currency-grid">
-        <div class="curr-pill cash"><span>₹</span><b id="cashVal">350</b><button class="plus-btn" data-add="cash">+</button></div>
-        <div class="curr-pill gems"><span>💎</span><b id="gemsVal">40</b><button class="plus-btn" data-add="gems">+</button></div>
-        <div class="curr-pill tokens"><span>☕</span><b id="tokensVal">12</b><button class="plus-btn" data-add="tokens">+</button></div>
-        <div class="curr-pill chips"><span>⚙️</span><b id="chipsVal">4</b><button class="plus-btn" data-add="chips">+</button></div>
+      <!-- 4 Glossy Currency Pills -->
+      <div class="curr-row">
+        <div class="c-pill">
+          <span class="c-ico cash-ico">₹</span>
+          <b id="cashVal">0</b>
+          <button class="c-plus" data-shop="1">+</button>
+        </div>
+        <div class="c-pill">
+          <span class="c-ico gem-ico">💎</span>
+          <b id="gemsVal">50</b>
+          <button class="c-plus" data-shop="1">+</button>
+        </div>
+        <div class="c-pill">
+          <span class="c-ico tok-ico">☕</span>
+          <b id="tokensVal">10</b>
+          <button class="c-plus" data-shop="1">+</button>
+        </div>
+        <div class="c-pill">
+          <span class="c-ico chip-ico">⚙️</span>
+          <b id="chipsVal">5</b>
+          <button class="c-plus" data-shop="1">+</button>
+        </div>
       </div>
     </div>
 
-    <div class="mission-row">
-      <div id="missionBanner">
-        <span class="mission-dot"></span>
-        <span id="missionText">Loading mission...</span>
+    <!-- Top Center Guided Objective Pill -->
+    <div class="mission-wrap">
+      <div id="missionPill">
+        <span class="m-check">▶</span>
+        <span id="missionText">Collect Cash outside gate</span>
       </div>
-      <div id="carryBadge" class="hidden">Stack: 0 / 4</div>
+      <div id="carryBadge" class="hidden">Stack 0/4</div>
     </div>
 
+    <!-- Side Floating Action Badges -->
     <div class="side-rails">
-      <div class="side-col left">
-        <button class="icon-btn" id="btnSettings" title="Settings">☰<span>Menu</span></button>
-        <button class="icon-btn badge-dot" id="btnShop" title="Shop">🏪<span>Shop</span></button>
-        <button class="icon-btn" id="btnAdFree" title="Offline Reward">🎁<span>Offline</span></button>
-        <button class="icon-btn" id="btnDeliveryEvent" title="Delivery Event">🛵<span>Event</span></button>
+      <div class="side-col">
+        <button class="float-btn menu-fb" id="btnSettings">☰</button>
+        <button class="float-btn shop-fb notif-bang" id="btnShop">
+          <span class="fb-ico">🏪</span>
+          <span class="fb-lbl">SHOP</span>
+        </button>
+        <button class="float-btn event-fb" id="btnDeliveryEvent">
+          <span class="fb-ico">🛵</span>
+          <span class="fb-lbl">DELIVERY</span>
+        </button>
       </div>
 
-      <div class="side-col right">
-        <button class="icon-btn" id="btnLang" title="Language">🌐<span id="langTag">EN</span></button>
-        <button class="icon-btn" id="btnDaily" title="Daily Reward">📅<span>Daily</span></button>
-        <button class="icon-btn" id="btnDiary" title="Tapri Diary">📋<span>Diary</span></button>
-        <button class="icon-btn boost-btn" id="btnBoost" title="2x Speed">⚡<span id="boostTag">2x</span></button>
-        <button class="icon-btn compass-btn" id="btnCompass" title="Guide">🧭<span>Guide</span></button>
+      <div class="side-col">
+        <button class="float-btn lang-fb" id="btnLang">
+          <span class="fb-ico">🌐</span>
+          <span class="fb-lbl" id="langTag">EN</span>
+        </button>
+        <button class="float-btn daily-fb" id="btnDaily">
+          <span class="fb-ico">📅</span>
+          <span class="fb-lbl" id="dailyTimerTag">DAILY</span>
+        </button>
+        <button class="float-btn diary-fb" id="btnDiary">
+          <span class="fb-ico">📋</span>
+          <span class="fb-lbl">DIARY</span>
+        </button>
+        <button class="float-btn boost-fb" id="btnBoost">
+          <span class="fb-ico">⚡</span>
+          <span class="fb-lbl" id="boostTag">2X</span>
+        </button>
+        <button class="float-btn compass-fb" id="btnCompass">
+          <span class="fb-ico">🧭</span>
+        </button>
       </div>
     </div>
 
     <div id="toastBox" class="hidden"></div>
 
+    <!-- Bottom 5-Slot Dock (Locks until unlocked in-game!) -->
     <div class="bottom-dock">
-      <button class="dock-btn" id="btnHR">👔<span>HR</span></button>
-      <button class="dock-btn" id="btnMap">🗺️<span>Map</span></button>
-      <button class="dock-btn active" id="btnHome">☕<span>Tapri</span></button>
-      <button class="dock-btn" id="btnUpgrade">⚡<span>Upgrade</span></button>
-      <button class="dock-btn" id="btnSkins">🎨<span>Skins</span></button>
+      <button class="dock-slot locked" id="btnHR"><span class="d-ico">🔒</span><span class="d-lbl">HR</span></button>
+      <button class="dock-slot" id="btnMap"><span class="d-ico">🗺️</span><span class="d-lbl">Map</span></button>
+      <button class="dock-slot active" id="btnHome"><span class="d-ico">☕</span><span class="d-lbl">Tapri</span></button>
+      <button class="dock-slot locked" id="btnUpgrade"><span class="d-ico">🔒</span><span class="d-lbl">Upgrade</span></button>
+      <button class="dock-slot locked" id="btnSkins"><span class="d-ico">🔒</span><span class="d-lbl">Skins</span></button>
     </div>
   </div>
 
+  <!-- Bright Casual Game Modal -->
   <div id="modalOverlay" class="hidden">
     <div id="modalCard">
-      <div class="modal-head">
-        <h2 id="modalTitle">Panel</h2>
+      <div class="ribbon-head" id="modalRibbon">
+        <span id="modalTitle">PANEL</span>
         <button id="closeModal">✕</button>
       </div>
       <div id="modalBody"></div>
     </div>
   </div>
 
-  <!-- Error Catcher & Watchdog for Mobile Debugging -->
   <script>
     window.__GAME_BOOTED = false;
-    function showBootErr(msg) {
-      var el = document.getElementById('loadingText');
-      if (el) {
-        el.style.color = '#fca5a5';
-        el.textContent = 'Error: ' + msg;
-      }
-    }
-    window.addEventListener('error', function(e) {
-      if (!window.__GAME_BOOTED) showBootErr(e.message || 'Script failed');
-    });
-    window.addEventListener('unhandledrejection', function(e) {
-      if (!window.__GAME_BOOTED) showBootErr((e.reason && e.reason.message) || String(e.reason));
-    });
-    setTimeout(function() {
+    setTimeout(function () {
       if (!window.__GAME_BOOTED) {
-        showBootErr('game.js load nahi hua! Repo mein file ka naam exact "game.js" (small letters) check karo aur page refresh karo.');
+        var t = document.getElementById('loadingText');
+        if (t) { t.style.color = '#ef4444'; t.textContent = 'Load failed — please refresh tab.'; }
       }
-    }, 8000);
+    }, 9000);
   </script>
-
   <script type="module" src="./game.js"></script>
 </body>
 </html>
