@@ -1,1 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chai Ready 3D</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="hud">
+    <div class="top-bar">
+      <div class="level-box">
+        <span id="levelBadge">★ 1</span>
+        <div class="xp-track"><div id="xpFill"></div></div>
+        <span id="levelCapText">Lv. 1 / 20</span>
+      </div>
+
+      <div class="currencies">
+        <div class="curr">₹ <span id="cashVal">250</span></div>
+        <div class="curr">💎 <span id="gemsVal">20</span></div>
+        <div class="curr">☕ <span id="tokensVal">5</span></div>
+        <div class="curr">⚙️ <span id="chipsVal">2</span></div>
+      </div>
+    </div>
+
+    <div id="missionBanner">Tap / Drag on floor to move • Serve Chai &amp; Samosa</div>
+
+    <div class="bottom-bar">
+      <button class="nav-btn active" id="btnHome">☕ Tapri</button>
+      <button class="nav-btn" id="btnUpgrade">⚡ Upgrade</button>
+      <button class="nav-btn" id="btnHR">👔 Staff</button>
+      <button class="nav-btn" id="btnMap">🗺️ Map</button>
+    </div>
+  </div>
+
+  <div id="modalOverlay" class="hidden">
+    <div id="modalCard">
+      <h2 id="modalTitle">Panel</h2>
+      <div id="modalBody"></div>
+      <button id="closeModal">Close</button>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
 
