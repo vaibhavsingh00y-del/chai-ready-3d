@@ -17,41 +17,91 @@
 <body>
   <canvas id="gameCanvas"></canvas>
 
-  <div id="hud">
-    <div class="top-bar">
-      <div class="level-box">
-        <span id="levelBadge">★ 1</span>
-        <div class="xp-track"><div id="xpFill"></div></div>
-        <span id="levelCapText">Lv. 1 / 20</span>
-      </div>
-
-      <div class="currencies">
-        <div class="curr">₹ <span id="cashVal">250</span></div>
-        <div class="curr">💎 <span id="gemsVal">20</span></div>
-        <div class="curr">☕ <span id="tokensVal">5</span></div>
-        <div class="curr">⚙️ <span id="chipsVal">2</span></div>
-      </div>
-    </div>
-
-    <div id="missionBanner">Tap / Drag on floor to move • Serve Chai &amp; Samosa</div>
-
-    <div class="bottom-bar">
-      <button class="nav-btn active" id="btnHome">☕ Tapri</button>
-      <button class="nav-btn" id="btnUpgrade">⚡ Upgrade</button>
-      <button class="nav-btn" id="btnHR">👔 Staff</button>
-      <button class="nav-btn" id="btnMap">🗺️ Map</button>
+  <!-- Loading Screen -->
+  <div id="loadingOverlay">
+    <div class="load-card">
+      <div class="load-logo">☕ CHAI READY 3D</div>
+      <div class="load-track"><div id="loadingBar"></div></div>
+      <div id="loadingText">Loading 3D Tapri Assets... 0%</div>
     </div>
   </div>
 
+  <!-- Floating Virtual Joystick -->
+  <div id="joyZone" class="hidden">
+    <div id="joyKnob"></div>
+  </div>
+
+  <!-- Main HUD -->
+  <div id="hud">
+    <!-- Top Bar: Level + 4 Currencies -->
+    <div class="top-row">
+      <div class="level-pill" id="levelPill">
+        <div class="star-badge" id="levelBadge">★ 1</div>
+        <div class="xp-wrap">
+          <div class="xp-track"><div id="xpFill"></div></div>
+          <div class="xp-label" id="levelCapText">Lv. 1 / 20</div>
+        </div>
+      </div>
+
+      <div class="currency-grid">
+        <div class="curr-pill cash"><span>₹</span><b id="cashVal">350</b><button class="plus-btn" data-add="cash">+</button></div>
+        <div class="curr-pill gems"><span>💎</span><b id="gemsVal">40</b><button class="plus-btn" data-add="gems">+</button></div>
+        <div class="curr-pill tokens"><span>☕</span><b id="tokensVal">12</b><button class="plus-btn" data-add="tokens">+</button></div>
+        <div class="curr-pill chips"><span>⚙️</span><b id="chipsVal">4</b><button class="plus-btn" data-add="chips">+</button></div>
+      </div>
+    </div>
+
+    <!-- Top Center Guided Mission Pill -->
+    <div class="mission-row">
+      <div id="missionBanner">
+        <span class="mission-dot"></span>
+        <span id="missionText">Loading mission...</span>
+      </div>
+      <div id="carryBadge" class="hidden">Stack: 0 / 4</div>
+    </div>
+
+    <!-- Side Action Columns -->
+    <div class="side-rails">
+      <div class="side-col left">
+        <button class="icon-btn" id="btnSettings" title="Settings">☰<span>Menu</span></button>
+        <button class="icon-btn badge-dot" id="btnShop" title="Shop">🏪<span>Shop</span></button>
+        <button class="icon-btn" id="btnAdFree" title="Offline Reward">🎁<span>Offline</span></button>
+        <button class="icon-btn" id="btnDeliveryEvent" title="Delivery Event">🛵<span>Event</span></button>
+      </div>
+
+      <div class="side-col right">
+        <button class="icon-btn" id="btnLang" title="Language">🌐<span id="langTag">EN</span></button>
+        <button class="icon-btn" id="btnDaily" title="Daily Reward">📅<span>Daily</span></button>
+        <button class="icon-btn" id="btnDiary" title="Tapri Diary">📋<span>Diary</span></button>
+        <button class="icon-btn boost-btn" id="btnBoost" title="2x Speed">⚡<span id="boostTag">2x</span></button>
+        <button class="icon-btn compass-btn" id="btnCompass" title="Guide">🧭<span>Guide</span></button>
+      </div>
+    </div>
+
+    <!-- Floating Toast -->
+    <div id="toastBox" class="hidden"></div>
+
+    <!-- Bottom Navigation Dock -->
+    <div class="bottom-dock">
+      <button class="dock-btn" id="btnHR">👔<span>HR</span></button>
+      <button class="dock-btn" id="btnMap">🗺️<span>Map</span></button>
+      <button class="dock-btn active" id="btnHome">☕<span>Tapri</span></button>
+      <button class="dock-btn" id="btnUpgrade">⚡<span>Upgrade</span></button>
+      <button class="dock-btn" id="btnSkins">🎨<span>Skins</span></button>
+    </div>
+  </div>
+
+  <!-- Universal Modal Overlay -->
   <div id="modalOverlay" class="hidden">
     <div id="modalCard">
-      <h2 id="modalTitle">Panel</h2>
+      <div class="modal-head">
+        <h2 id="modalTitle">Panel</h2>
+        <button id="closeModal">✕</button>
+      </div>
       <div id="modalBody"></div>
-      <button id="closeModal">Close</button>
     </div>
   </div>
 
   <script type="module" src="game.js"></script>
 </body>
 </html>
-
