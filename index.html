@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Chai Ready 3D</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./style.css?v=5" />
   <script type="importmap">
     {
       "imports": {
@@ -31,7 +31,6 @@
 
   <!-- Main Casual Game HUD -->
   <div id="hud">
-    <!-- Compact Non-Clipping Top Bar -->
     <div class="top-row">
       <div class="level-wrap">
         <div class="star-icon" id="levelBadge">1</div>
@@ -49,7 +48,6 @@
       </div>
     </div>
 
-    <!-- Guided Objective Pill -->
     <div class="mission-wrap">
       <div id="missionPill">
         <span class="m-check">▶</span>
@@ -58,7 +56,6 @@
       <div id="carryBadge" class="hidden">Hands: 0/4</div>
     </div>
 
-    <!-- Side Floating Action Badges -->
     <div class="side-rails">
       <div class="side-col">
         <button class="float-btn menu-fb" id="btnSettings">☰</button>
@@ -89,7 +86,6 @@
       </div>
     </div>
 
-    <!-- Manual Pick & Place/Drop Action Pad (Bottom-Right Thumb Zone) -->
     <div id="actionPad">
       <button class="act-btn pick-act hidden" id="btnPick">✋ PICK</button>
       <button class="act-btn drop-act hidden" id="btnDrop">⬇ DROP</button>
@@ -97,7 +93,6 @@
 
     <div id="toastBox" class="hidden"></div>
 
-    <!-- Bottom 5-Slot Dock -->
     <div class="bottom-dock">
       <button class="dock-slot locked" id="btnHR"><span class="d-ico">🔒</span><span class="d-lbl">HR</span></button>
       <button class="dock-slot" id="btnMap"><span class="d-ico">🗺️</span><span class="d-lbl">Map</span></button>
@@ -107,7 +102,6 @@
     </div>
   </div>
 
-  <!-- Standard Glossy Modal -->
   <div id="modalOverlay" class="hidden">
     <div id="modalCard">
       <div class="ribbon-head">
@@ -118,7 +112,6 @@
     </div>
   </div>
 
-  <!-- Ditto-Copy Stylized City Franchise Map Overlay -->
   <div id="mapOverlay" class="hidden">
     <div class="map-top-bar">
       <div class="map-country">🇮🇳 INDIA</div>
@@ -148,173 +141,39 @@
 
   <script>
     window.__GAME_BOOTED = false;
-    setTimeout(function () {
-      if (!window.__GAME_BOOTED) {
-        var t = document.getElementById('loadingText');
-        if (t) { t.style.color = '#dc2626'; t.textContent = 'Load failed — please refresh tab.'; }
-      }
-    }, 9000);
-  </script>
-  <script type="module" src="./game.js"></script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Chai Ready 3D</title>
-  <link rel="stylesheet" href="style.css" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    function showErr(msg) {
+      var t = document.getElementById('loadingText');
+      if (t) {
+        t.style.color = '#dc2626';
+        t.style.whiteSpace = 'pre-wrap';
+        t.textContent = msg;
       }
     }
-  </script>
-</head>
-<body>
-  <canvas id="gameCanvas"></canvas>
-
-  <!-- Splash Loader -->
-  <div id="loadingOverlay">
-    <div class="load-card">
-      <div class="load-badge">☕ CHAI READY 3D</div>
-      <div class="load-track"><div id="loadingBar"></div></div>
-      <div id="loadingText">Building Spacious Tapri...</div>
-    </div>
-  </div>
-
-  <!-- Floating Joystick -->
-  <div id="joyZone" class="hidden"><div id="joyKnob"></div></div>
-
-  <!-- Main Casual Game HUD -->
-  <div id="hud">
-    <!-- Compact Non-Clipping Top Bar -->
-    <div class="top-row">
-      <div class="level-wrap">
-        <div class="star-icon" id="levelBadge">1</div>
-        <div class="xp-bar-shell">
-          <div id="xpFill"></div>
-          <span id="xpText">0/100</span>
-        </div>
-      </div>
-
-      <div class="curr-row">
-        <div class="c-pill"><span class="c-ico cash-ico">₹</span><b id="cashVal">140</b><button class="c-plus" data-shop="1">+</button></div>
-        <div class="c-pill"><span class="c-ico">💎</span><b id="gemsVal">50</b><button class="c-plus" data-shop="1">+</button></div>
-        <div class="c-pill"><span class="c-ico">☕</span><b id="tokensVal">10</b><button class="c-plus" data-shop="1">+</button></div>
-        <div class="c-pill"><span class="c-ico">⚙️</span><b id="chipsVal">5</b><button class="c-plus" data-shop="1">+</button></div>
-      </div>
-    </div>
-
-    <!-- Guided Objective Pill -->
-    <div class="mission-wrap">
-      <div id="missionPill">
-        <span class="m-check">▶</span>
-        <span id="missionText">Loading...</span>
-      </div>
-      <div id="carryBadge" class="hidden">Hands: 0/4</div>
-    </div>
-
-    <!-- Side Floating Action Badges -->
-    <div class="side-rails">
-      <div class="side-col">
-        <button class="float-btn menu-fb" id="btnSettings">☰</button>
-        <button class="float-btn shop-fb notif-bang" id="btnShop">
-          <span class="fb-ico">🏪</span><span class="fb-lbl">SHOP</span>
-        </button>
-        <button class="float-btn event-fb" id="btnDeliveryEvent">
-          <span class="fb-ico">🛵</span><span class="fb-lbl">EVENT</span>
-        </button>
-      </div>
-
-      <div class="side-col">
-        <button class="float-btn lang-fb" id="btnLang">
-          <span class="fb-ico">🌐</span><span class="fb-lbl" id="langTag">EN</span>
-        </button>
-        <button class="float-btn daily-fb" id="btnDaily">
-          <span class="fb-ico">📅</span><span class="fb-lbl" id="dailyTimerTag">DAILY</span>
-        </button>
-        <button class="float-btn diary-fb" id="btnDiary">
-          <span class="fb-ico">📋</span><span class="fb-lbl">DIARY</span>
-        </button>
-        <button class="float-btn boost-fb" id="btnBoost">
-          <span class="fb-ico">⚡</span><span class="fb-lbl" id="boostTag">2X</span>
-        </button>
-        <button class="float-btn compass-fb" id="btnCompass">
-          <span class="fb-ico">🧭</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Manual Pick & Place/Drop Action Pad (Bottom-Right Thumb Zone) -->
-    <div id="actionPad">
-      <button class="act-btn pick-act hidden" id="btnPick">✋ PICK</button>
-      <button class="act-btn drop-act hidden" id="btnDrop">⬇ DROP</button>
-    </div>
-
-    <div id="toastBox" class="hidden"></div>
-
-    <!-- Bottom 5-Slot Dock -->
-    <div class="bottom-dock">
-      <button class="dock-slot locked" id="btnHR"><span class="d-ico">🔒</span><span class="d-lbl">HR</span></button>
-      <button class="dock-slot" id="btnMap"><span class="d-ico">🗺️</span><span class="d-lbl">Map</span></button>
-      <button class="dock-slot active" id="btnHome"><span class="d-ico">☕</span><span class="d-lbl">Tapri</span></button>
-      <button class="dock-slot locked" id="btnUpgrade"><span class="d-ico">🔒</span><span class="d-lbl">Upgrade</span></button>
-      <button class="dock-slot locked" id="btnSkins"><span class="d-ico">🔒</span><span class="d-lbl">Skins</span></button>
-    </div>
-  </div>
-
-  <!-- Standard Glossy Modal -->
-  <div id="modalOverlay" class="hidden">
-    <div id="modalCard">
-      <div class="ribbon-head">
-        <span id="modalTitle">PANEL</span>
-        <button id="closeModal">✕</button>
-      </div>
-      <div id="modalBody"></div>
-    </div>
-  </div>
-
-  <!-- Ditto-Copy Stylized City Franchise Map Overlay -->
-  <div id="mapOverlay" class="hidden">
-    <div class="map-top-bar">
-      <div class="map-country">🇮🇳 INDIA</div>
-      <div class="map-dots" id="mapDots"></div>
-      <button class="map-close" id="closeMap">✕</button>
-    </div>
-
-    <div class="map-stage">
-      <canvas id="mapCanvas"></canvas>
-      <div id="mapPinsLayer"></div>
-    </div>
-
-    <div class="map-shop-sheet" id="mapShopCard">
-      <div class="sheet-top">
-        <div class="shop-art-box" id="mapCityArt"></div>
-        <div class="sheet-info">
-          <div class="sheet-badge" id="mapCityBadge">SHOP 1</div>
-          <h3 id="mapCityTitle">Banaras Gali Tapri</h3>
-          <p id="mapCitySub">Kulhad Chai &amp; Samosa</p>
-          <div class="sheet-prog"><div id="mapProgFill"></div><span id="mapProgTxt">Lv. 1 / 20</span></div>
-        </div>
-      </div>
-      <div class="sheet-cond" id="mapCityCond"></div>
-      <button class="g-btn g-green sheet-open-btn" id="mapCityBtn">OPEN STORE</button>
-    </div>
-  </div>
-
-  <script>
-    window.__GAME_BOOTED = false;
-    setTimeout(function () {
-      if (!window.__GAME_BOOTED) {
-        var t = document.getElementById('loadingText');
-        if (t) { t.style.color = '#dc2626'; t.textContent = 'Load failed — please refresh tab.'; }
+    window.addEventListener('error', function (e) {
+      if (!window.__GAME_BOOTED) showErr('JS Error: ' + (e.message || 'Unknown') + (e.lineno ? ' (Line ' + e.lineno + ')' : ''));
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      if (!window.__GAME_BOOTED) showErr('Error: ' + ((e.reason && e.reason.message) || String(e.reason)));
+    });
+    setTimeout(async function () {
+      if (window.__GAME_BOOTED) return;
+      try {
+        var res = await fetch('./game.js?v=5');
+        if (!res.ok) return showErr('game.js missing! HTTP ' + res.status);
+        var txt = await res.text();
+        if (txt.indexOf('chai_ready_3d_v4') === -1) return showErr('Old game.js abhi bhi repo mein hai! Naya v4 game.js commit karo.');
+        if (txt.indexOf('streamModels();') === -1) return showErr('game.js paste karte waqt neeche se cut ho gaya! Dobara poora paste karo.');
+        try {
+          await import('./game.js?v=5&retry=1');
+        } catch (impErr) {
+          showErr('Syntax/Import Error:\n' + impErr.message);
+        }
+      } catch (err) {
+        showErr('Check failed: ' + err.message);
       }
-    }, 9000);
+    }, 4500);
   </script>
-  <script type="module" src="./game.js"></script>
+
+  <script type="module" src="./game.js?v=5"></script>
 </body>
 </html>
